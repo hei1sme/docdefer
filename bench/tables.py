@@ -249,6 +249,17 @@ def facts(t, model):
     return out
 
 
+def precise():
+    d = load("precise-dev.json")
+    cell = lambda v: f"{v['errors']} of {v['accepted']} ({pct(v['errors'] / v['accepted'])})"  # noqa: E731
+    body = [
+        [f"surest {float(s):.0%}", cell(d["rounded"]["surest"][s]), cell(d["exact"]["surest"][s])]
+        for s in d["exact"]["surest"]
+    ]
+    body.append(["fields at exactly 100%", d["rounded"]["at_100"], d["exact"]["at_100"]])
+    return table(["Wrong among", "Four decimals, as stored", "Every digit"], body)
+
+
 def figure(t):
     import matplotlib
 
@@ -304,6 +315,8 @@ def main():
     }
     if (RES / f"cord-{a.model}.json").exists():
         parts["cord"] = methods(load(f"cord-{a.model}.json"))
+    if (RES / "precise-dev.json").exists():
+        parts["precise"] = precise()
     parts |= facts(t, a.model)
     stale = []
     everything = "# All tables\n\nMade by `bench/tables.py` from the files in this folder.\n\n"

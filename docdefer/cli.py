@@ -97,7 +97,7 @@ def main(argv=None) -> int:
 
         from .web import DEMO, Store, create_app
 
-        print(f"Saved results, no model is running. Open http://127.0.0.1:{a.port}")
+        print(f"Saved results, no model is running. Open http://127.0.0.1:{a.port}", flush=True)
         uvicorn.run(create_app(Store(a.data / "demo", DEMO)), host="127.0.0.1", port=a.port, log_level="warning")
         return 0
 
@@ -114,7 +114,7 @@ def main(argv=None) -> int:
 
                 from .web import Store, create_app
 
-                print(f"Open http://127.0.0.1:{a.port}")
+                print(f"Open http://127.0.0.1:{a.port}", flush=True)
                 app = create_app(Store(a.data), lambda img: extract(img, url))
                 uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="warning")
                 return 0

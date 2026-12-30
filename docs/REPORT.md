@@ -279,3 +279,14 @@ accepted errors: these receipts print one total and no amount before tax.
 ## 8. Side check: is it only rounding?
 
 @@PRECISE@@
+
+<!-- precise -->
+| Wrong among | Four decimals, as stored | Every digit |
+|---|---:|---:|
+| surest 10% | 7 of 108 (6.5%) | 1 of 45 (2.2%) |
+| surest 20% | 7 of 108 (6.5%) | 1 of 45 (2.2%) |
+| surest 30% | 7 of 108 (6.5%) | 4 of 72 (5.6%) |
+| surest 40% | 7 of 108 (6.5%) | 4 of 72 (5.6%) |
+| surest 50% | 7 of 108 (6.5%) | 4 of 84 (4.8%) |
+| fields at exactly 100% | 108 | 45 |
+<!-- /precise -->

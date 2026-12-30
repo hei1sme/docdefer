@@ -20,3 +20,5 @@ different pictures; then the hashes in `data/` differ.
 
 For the public reference point put the CORD-v2 test file at `models/cord/test.parquet` and run `cord.py`,
 `run_vlm.py --part cord`, `cord_eval.py` and `evaluate.py --part cord`.
+
+`python bench/precise.py run` and `report` repeat the side check on rounded probabilities (development pages only).

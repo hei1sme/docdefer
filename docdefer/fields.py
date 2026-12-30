@@ -22,7 +22,7 @@ _DATE = [
 def money(text) -> int | None:
     """'1.234.567 đ' -> 1234567. Dong have no decimals, so every separator splits thousands."""
     t = re.sub(r"(vn[đd]|đồng|[đd₫])\.?\s*$", "", str(text).strip().lower()).strip()
-    if not re.fullmatch(r"\d{1,3}([.,\s]\d{3})*|\d+", t):
+    if not re.fullmatch(r"\d+([.,\s]\d{3})*", t):
         return None
     return int(re.sub(r"\D", "", t))
 

@@ -115,3 +115,6 @@ layouts and the rules. The numbers are expected to be better than on real invoic
 2. **Server memory, development only.** llama-server kept up to 8 GB of old prompts in RAM. The cache is now off
    (`--cache-ram 0`). The 27 development pages read before that were thrown away and read again, so no timing mixes the
    two settings.
+3. **Decisions made on development pages.** The 4B model was chosen (77.8% against 75.0% exact match, contradicted fields counted as wrong). Pages 1.4 times larger
+   did not help on 14 pages (names 43% against 46%), so the size stays. One hard reason was added to the list above: a
+   tax code that stands closer to the buyer than to the seller goes to a person.

@@ -89,12 +89,12 @@ def _gap(a, b):
 
 
 def find(words, field, text, near_box):
-    """The run of OCR words most like `text`: (similarity 0 to 1, box, lowest OCR confidence).
+    """The run of OCR words most like `text`: (similarity 0 to 1, box, lowest OCR confidence, OCR text).
 
     Between equal runs, the one closest to the model's own box wins.
     """
     want, n = _key(field, text), len(text.split())
-    best = (0.0, None, 0.0)
+    best = (0.0, None, 0.0, "")
     if not want:
         return best
     order = sorted(words, key=lambda w: (w.line, w.flat[0]))
@@ -114,7 +114,7 @@ def find(words, field, text, near_box):
             box = rules.box_of(run)
             d = _near(box, near_box)
             if s > best[0] + 1e-9 or (abs(s - best[0]) < 1e-9 and d < dist):
-                best, dist = (s, box, min(w.conf for w in run) / 100), d
+                best, dist = (s, box, min(w.conf for w in run) / 100, " ".join(w.text for w in run)), d
     return best
 
 
@@ -148,7 +148,7 @@ def collect(model: dict, words) -> dict:
             out[f] = {"text": None, "value": None, "box": None, "blocks": ["not_found"]}
             continue
         g = model[f]
-        sim, box, conf = find(words, f, g["text"], g["box"])
+        sim, box, conf, read = find(words, f, g["text"], g["box"])
         r = ruled[f] and ruled[f]["value"]
         blocks = []
         if val[f] is None:
@@ -169,6 +169,7 @@ def collect(model: dict, words) -> dict:
             "p_mean": g["p_mean"],
             "ocr_sim": round(sim, 4),
             "ocr_conf": round(conf, 3),
+            "ocr_text": read.strip(" :.,;|"),
             "box_sim": round(at_box(words, f, g["text"], g["box"]), 4),
             "rule": 0 if r is None else (1 if r == val[f] else -1),
             "adds": int(f in MONEY and adds is True),

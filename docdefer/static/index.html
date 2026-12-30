@@ -84,7 +84,7 @@ const T = {
     log: "Tải nhật ký sửa", lang: "English", up: "Đọc ảnh mới", busy: "Đang đọc…",
     sum: (a, c, d) => `Tự nhận ${a}/8 trường, cần xem ${c}, bạn đã xem ${d}.`,
     accept: "Tự nhận", review: "Cần xem lại", none: "Không tìm thấy trên trang",
-    confirm: "Đúng rồi", save: "Lưu giá trị này", absent: "Trang này không có", edit: "Sửa",
+    confirm: "Đúng rồi", save: "Lưu giá trị này", absent: "Trang này không có", edit: "Sửa", use: v => `Dùng: ${v}`,
     did: { confirm: "Bạn đã xác nhận", correct: "Bạn đã sửa", absent: "Bạn báo: không có" },
     bad: "Giá trị này không đúng dạng của trường. Kiểm tra lại rồi lưu.", fail: "Chưa lưu được. Thử lại.",
     names: { seller_name: "Tên người bán", seller_tax_id: "Mã số thuế người bán", invoice_no: "Số hóa đơn",
@@ -102,7 +102,7 @@ const T = {
     log: "Download the log", lang: "Tiếng Việt", up: "Read a new image", busy: "Reading…",
     sum: (a, c, d) => `${a} of 8 fields accepted, ${c} to check, ${d} checked by you.`,
     accept: "Accepted", review: "Check this", none: "Not found on the page",
-    confirm: "It is right", save: "Save this value", absent: "Not on this page", edit: "Correct",
+    confirm: "It is right", save: "Save this value", absent: "Not on this page", edit: "Change", use: v => `Use: ${v}`,
     did: { confirm: "You confirmed it", correct: "You corrected it", absent: "You marked it absent" },
     bad: "This value does not fit the field. Check it and save again.", fail: "Could not save. Try again.",
     names: { seller_name: "Seller", seller_tax_id: "Seller tax code", invoice_no: "Invoice number",
@@ -197,7 +197,13 @@ function formOf(f, e, shown) {
   input.oninput = () => { go.textContent = input.value === e.text ? t.confirm : t.save; };
   no.type = "button"; no.onclick = () => send(f, "absent", null, err);
   form.onsubmit = ev => { ev.preventDefault(); send(f, input.value === e.text ? "confirm" : "correct", input.value, err); };
-  form.append(input, go, no, err);
+  form.append(input, go, no);
+  if (e.reasons.includes("ocr_differs") && e.ocr_sim >= 0.6 && e.ocr_text) {
+    const use = el("button", "", t.use(e.ocr_text)); use.type = "button";
+    use.onclick = () => { input.value = e.ocr_text; input.oninput(); input.focus(); };
+    form.append(use);
+  }
+  form.append(err);
   return form;
 }
 

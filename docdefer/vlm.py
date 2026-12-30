@@ -27,21 +27,19 @@ with all Vietnamese marks:
 - vat_amount: amount of VAT in dong, not the percentage
 - total: amount to pay including VAT, before any deposit is taken off
 For each field give "text" and "box" as [left, top, right, bottom] of the value, in thousandths of the page.
-If a field is not printed on the page, write null. Do not calculate and do not guess. Answer in JSON."""
+If a field is not printed on the page, write null. Do not calculate and do not guess. Answer in JSON on one line."""
 
-_ONE = {
-    "type": "object",
-    "properties": {
-        "text": {"type": "string"},
-        "box": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4},
-    },
-    "required": ["text", "box"],
-}
-SCHEMA = {
-    "type": "object",
-    "properties": {f: {"anyOf": [_ONE, {"type": "null"}]} for f in FIELDS},
-    "required": FIELDS,
-}
+# A grammar instead of a JSON schema: no spaces and line ends, so about 40% fewer tokens per page.
+GRAMMAR = (
+    'root ::= "{" '
+    + ' "," '.join(f'"\\"{f}\\":" v' for f in FIELDS)
+    + ' "}"\n'
+    + r"""v ::= "null" | "{\"text\":" s ",\"box\":[" n "," n "," n "," n "]}"
+s ::= "\"" c* "\""
+c ::= [^"\\\x7F\x00-\x1F] | "\\" ["\\/bfnrt]
+n ::= [0-9] [0-9]? [0-9]? [0-9]?
+"""
+)
 
 
 def encode(image) -> str:
@@ -64,10 +62,7 @@ def ask(image, url: str, timeout: float = 300) -> dict:
         "logprobs": True,
         "top_logprobs": 1,
         "cache_prompt": False,
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {"name": "invoice", "schema": SCHEMA},
-        },
+        "grammar": GRAMMAR,
     }
     req = urllib.request.Request(
         url.rstrip("/") + "/v1/chat/completions",

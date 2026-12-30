@@ -1,0 +1,1 @@
+{"model":"none","target":0.02,"threshold":null,"weights":[0,0,0,0,0,0,0,0,0,0],"features":["p_min","p_mean","ocr_exact","ocr_sim","box_sim","rule_agrees","rule_differs","adds_up","is_name"]}

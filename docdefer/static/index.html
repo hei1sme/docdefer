@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docdefer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='2' y='1' width='12' height='14' rx='1.5' fill='%23234e5c'/><rect x='4' y='8' width='8' height='3' fill='%23f2a93b'/></svg>">
+<style>
+:root {
+  --desk: #dfe5e4; --paper: #fff; --ink: #1d2a2e; --soft: #566469; --line: #c5cfce;
+  --ok: #1f6f5c; --check: #b3530a; --check-bg: #fff3e0; --done: #2b5fa8; --focus: #234e5c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.45 "Be Vietnam Pro", "Segoe UI", "Noto Sans", system-ui, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--done); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 20px; background: var(--focus); color: #fff; }
+header h1 { font-size: 1.1rem; margin: 0; }
+header p { margin: 0; flex: 1 1 300px; font-size: .92rem; }
+header button, header label { background: transparent; color: #fff; border: 1px solid #ffffff88; border-radius: 6px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+header label:focus-within { outline: 3px solid #fff; }
+header input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+nav { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; }
+nav button { flex: none; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; min-height: 40px; }
+nav button[aria-current=true] { border-color: var(--focus); box-shadow: inset 0 -3px var(--focus); font-weight: 600; }
+nav .n { color: var(--check); font-weight: 600; margin-left: 6px; }
+nav .z { color: var(--ok); margin-left: 6px; }
+main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr); gap: 20px; padding: 0 20px 24px; align-items: start; }
+#sheet { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; background: var(--paper); border: 1px solid var(--line); }
+#wrap { position: relative; }
+#wrap img { display: block; width: 100%; }
+.mark { position: absolute; padding: 0; background: transparent; border: 2px solid var(--ok); border-radius: 3px; }
+.mark.review { border-color: var(--check); background: #f2a93b2e; }
+.mark.done { border-color: var(--done); background: transparent; }
+.mark.on { box-shadow: 0 0 0 4px #234e5c66; border-width: 3px; }
+#fields { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.f { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--ok); border-radius: 6px; padding: 12px 14px; }
+.f.review { border-left-color: var(--check); background: var(--check-bg); }
+.f.done { border-left-color: var(--done); background: var(--paper); }
+.f.on { border-color: var(--focus); }
+.top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.top h3 { margin: 0; font-size: .92rem; font-weight: 600; color: var(--soft); }
+.state { font-size: .88rem; font-weight: 600; color: var(--ok); text-align: right; }
+.review .state { color: var(--check); } .done .state { color: var(--done); }
+.v { font-size: 1.15rem; font-weight: 600; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.v.none { color: var(--soft); font-weight: 400; }
+canvas { display: block; max-width: 100%; border: 1px solid var(--line); margin: 6px 0; background: #fff; }
+.why { margin: 6px 0; padding-left: 18px; font-size: .92rem; }
+form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+form input { flex: 1 1 200px; min-height: 40px; padding: 6px 10px; border: 1px solid #8b9a9c; border-radius: 6px; background: #fff; }
+form button, .edit { min-height: 40px; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--focus); background: #fff; }
+form button.go { background: var(--focus); color: #fff; }
+.edit { min-height: 32px; padding: 2px 10px; border-color: var(--line); font-size: .9rem; }
+.err { color: #a11616; font-size: .92rem; flex-basis: 100%; margin: 0; }
+#note, #sum { margin: 0 0 10px; }
+#note { font-size: .92rem; color: var(--soft); }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } #sheet { position: static; max-height: 60vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>docdefer</h1>
+  <p id="intro"></p>
+  <label id="up" hidden><span></span><input type="file" id="file" accept="image/*"></label>
+  <button id="log"></button>
+  <button id="lang"></button>
+</header>
+<nav id="pages" aria-label="Pages"></nav>
+<main>
+  <div id="sheet"><div id="wrap"><img id="img" alt=""></div></div>
+  <section aria-live="polite">
+    <p id="sum"></p>
+    <p id="note"></p>
+    <ul id="fields"></ul>
+  </section>
+</main>
+<script>
+const T = {
+  vi: {
+    intro: "Ô xanh: công cụ tự nhận. Ô cam: cần bạn xem lại. Bấm vào ô để thấy chỗ gốc trên giấy.",
+    saved: "Kết quả đã lưu sẵn từ lần chạy trước. Không có mô hình nào đang chạy.",
+    live: s => `Đọc trong ${s} giây trên máy này.`,
+    log: "Tải nhật ký sửa", lang: "English", up: "Đọc ảnh mới", busy: "Đang đọc…",
+    sum: (a, c, d) => `Tự nhận ${a}/8 trường, cần xem ${c}, bạn đã xem ${d}.`,
+    accept: "Tự nhận", review: "Cần xem lại", none: "Không tìm thấy trên trang",
+    confirm: "Đúng rồi", save: "Lưu giá trị này", absent: "Trang này không có", edit: "Sửa",
+    did: { confirm: "Bạn đã xác nhận", correct: "Bạn đã sửa", absent: "Bạn báo: không có" },
+    bad: "Giá trị này không đúng dạng của trường. Kiểm tra lại rồi lưu.", fail: "Chưa lưu được. Thử lại.",
+    names: { seller_name: "Tên người bán", seller_tax_id: "Mã số thuế người bán", invoice_no: "Số hóa đơn",
+      invoice_date: "Ngày hóa đơn", buyer_name: "Tên người mua", subtotal: "Tiền trước thuế",
+      vat_amount: "Tiền thuế GTGT", total: "Tổng thanh toán" },
+    why: { not_found: "Mô hình không thấy trường này.", format: "Giá trị sai dạng, ví dụ thiếu chữ số.",
+      sum: "Tiền trước thuế cộng thuế không bằng tổng.", words: "Số tiền bằng chữ khác số tiền bằng số.",
+      twice: "Trang in hai số hóa đơn khác nhau.", ocr_differs: "Bộ đọc chữ thứ hai đọc ra khác.",
+      rule_differs: "Giá trị cạnh nhãn này lại khác.", model_unsure: "Mô hình phân vân ở ít nhất một ký tự.",
+      low_score: "Chưa đủ bằng chứng để tự nhận." } },
+  en: {
+    intro: "Green fields were accepted by the tool. Orange fields need you. Select a field to see its place on the page.",
+    saved: "Results saved from an earlier run. No model is running now.",
+    live: s => `Read in ${s} seconds on this computer.`,
+    log: "Download the log", lang: "Tiếng Việt", up: "Read a new image", busy: "Reading…",
+    sum: (a, c, d) => `${a} of 8 fields accepted, ${c} to check, ${d} checked by you.`,
+    accept: "Accepted", review: "Check this", none: "Not found on the page",
+    confirm: "It is right", save: "Save this value", absent: "Not on this page", edit: "Correct",
+    did: { confirm: "You confirmed it", correct: "You corrected it", absent: "You marked it absent" },
+    bad: "This value does not fit the field. Check it and save again.", fail: "Could not save. Try again.",
+    names: { seller_name: "Seller", seller_tax_id: "Seller tax code", invoice_no: "Invoice number",
+      invoice_date: "Invoice date", buyer_name: "Buyer", subtotal: "Before VAT", vat_amount: "VAT", total: "Total" },
+    why: { not_found: "The model did not find this field.", format: "The value is not legal, for example a digit is missing.",
+      sum: "Amount before VAT plus VAT is not the total.", words: "The amount in words differs from the figures.",
+      twice: "Two different invoice numbers are printed.", ocr_differs: "The second reader reads something else.",
+      rule_differs: "The value next to this label is different.", model_unsure: "The model was unsure about at least one character.",
+      low_score: "Not enough evidence to accept it alone." } },
+};
+let lang = (navigator.language || "vi").startsWith("vi") ? "vi" : "en";
+let list = [], page = null, active = null, editing = null, canRead = false;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const api = async (url, opt) => { const r = await fetch(url, opt); if (!r.ok) throw r; return r.json(); };
+
+function status(f) { return page.reviews[f] ? "done" : page.fields[f].decision; }
+
+function drawNav() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  $("intro").textContent = t.intro; $("log").textContent = t.log; $("lang").textContent = t.lang;
+  $("up").hidden = !canRead; $("up").firstChild.textContent = t.up;
+  $("pages").replaceChildren(...list.map(p => {
+    const b = el("button", "", p.id);
+    b.append(el("span", p.todo ? "n" : "z", p.todo || "✓"));
+    b.setAttribute("aria-current", page && p.id === page.id);
+    b.onclick = () => open(p.id);
+    return b;
+  }));
+}
+
+function crop(canvas, box) {
+  const img = $("img"), s = img.naturalWidth / page.size[0];
+  const px = 18, x = Math.max(0, box[0] - px), y = Math.max(0, box[1] - 10);
+  const w = Math.min(page.size[0], box[2] + px) - x, h = Math.min(page.size[1], box[3] + 10) - y;
+  const k = Math.min(1.6, 460 / w), d = devicePixelRatio || 1;
+  canvas.width = w * k * d; canvas.height = h * k * d; canvas.style.width = w * k + "px";
+  canvas.getContext("2d").drawImage(img, x * s, y * s, w * s, h * s, 0, 0, canvas.width, canvas.height);
+}
+
+function pick(f, from) {
+  active = f;
+  document.querySelectorAll("[data-f]").forEach(e => e.classList.toggle("on", e.dataset.f === f));
+  const mark = document.querySelector(`.mark[data-f="${f}"]`), card = document.querySelector(`.f[data-f="${f}"]`);
+  if (from !== "mark" && mark) {
+    const s = $("sheet"); s.scrollTo({ top: mark.offsetTop - s.clientHeight / 2 });
+  }
+  if (from !== "card" && card) card.scrollIntoView({ block: "nearest" });
+}
+
+function draw() {
+  drawNav();
+  if (!page) return;
+  const t = T[lang], fs = Object.keys(t.names);
+  $("sum").textContent = t.sum(fs.filter(f => page.fields[f].decision === "accept").length,
+    fs.filter(f => status(f) === "review").length, Object.keys(page.reviews).length);
+  $("note").textContent = page.saved ? t.saved : page.seconds ? t.live((page.seconds.ocr + page.seconds.model).toFixed(1)) : "";
+  document.querySelectorAll(".mark").forEach(e => e.remove());
+  const cards = fs.map(f => {
+    const e = page.fields[f], st = status(f), rev = page.reviews[f];
+    if (e.box) {
+      const m = el("button", "mark " + st), [a, b, c, d] = e.box, [w, h] = page.size;
+      m.dataset.f = f; m.title = t.names[f]; m.setAttribute("aria-label", t.names[f]);
+      Object.assign(m.style, { left: (a - 4) / w * 100 + "%", top: (b - 4) / h * 100 + "%", width: (c - a + 8) / w * 100 + "%", height: (d - b + 8) / h * 100 + "%" });
+      m.onclick = () => pick(f, "mark");
+      $("wrap").append(m);
+    }
+    const li = el("li", "f " + st); li.dataset.f = f;
+    li.onclick = () => pick(f, "card");
+    const top = el("div", "top");
+    top.append(el("h3", "", t.names[f]), el("span", "state", rev ? t.did[rev.action] : t[e.decision]));
+    const shown = rev ? rev.final_text : e.text;
+    li.append(top, el("div", "v" + (shown ? "" : " none"), shown || t.none));
+    if (e.box && st !== "done") { const c = el("canvas"); c.setAttribute("aria-hidden", "true"); li.append(c); crop(c, e.box); }
+    if (st === "review" && e.reasons.length) {
+      const ul = el("ul", "why"); e.reasons.forEach(r => ul.append(el("li", "", t.why[r] || r))); li.append(ul);
+    }
+    if (st === "review" || editing === f) li.append(formOf(f, e, shown));
+    else { const b = el("button", "edit", t.edit); b.onclick = () => { editing = f; draw(); document.querySelector(`.f[data-f="${f}"] input`).focus(); }; li.append(b); }
+    return li;
+  });
+  $("fields").replaceChildren(...cards);
+  if (active) pick(active, "both");
+}
+
+function formOf(f, e, shown) {
+  const t = T[lang], form = el("form"), input = el("input");
+  input.value = shown || ""; input.setAttribute("aria-label", t.names[f]);
+  input.onfocus = () => pick(f, "card");
+  const go = el("button", "go", e.text ? t.confirm : t.save), no = el("button", "", t.absent), err = el("p", "err");
+  input.oninput = () => { go.textContent = input.value === e.text ? t.confirm : t.save; };
+  no.type = "button"; no.onclick = () => send(f, "absent", null, err);
+  form.onsubmit = ev => { ev.preventDefault(); send(f, input.value === e.text ? "confirm" : "correct", input.value, err); };
+  form.append(input, go, no, err);
+  return form;
+}
+
+async function send(field, action, value, err) {
+  try {
+    const row = await api(`/api/pages/${encodeURIComponent(page.id)}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ field, action, value }) });
+    page.reviews[field] = row; editing = null;
+    list = (await api("/api/pages")).pages;
+    const next = Object.keys(T[lang].names).find(f => status(f) === "review");
+    active = next || field; draw();
+    if (next) document.querySelector(`.f[data-f="${next}"] input`).focus({ preventScroll: false });
+  } catch (r) { err.textContent = r.status === 422 ? T[lang].bad : T[lang].fail; }
+}
+
+async function open(id) {
+  const p = await api(`/api/pages/${encodeURIComponent(id)}`), img = $("img");
+  img.src = `/api/pages/${encodeURIComponent(id)}/image`; img.alt = id;
+  await img.decode();
+  page = p; editing = null; active = null; $("sheet").scrollTop = 0; draw();
+}
+
+$("lang").onclick = () => { lang = lang === "vi" ? "en" : "vi"; draw(); };
+$("log").onclick = () => { const a = el("a"); a.href = "/api/log"; a.download = "corrections.jsonl"; a.click(); };
+$("file").onchange = async ev => {
+  const file = ev.target.files[0]; if (!file) return;
+  $("up").firstChild.textContent = T[lang].busy;
+  try {
+    const r = await api("/api/upload?name=" + encodeURIComponent(file.name), { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file });
+    list = (await api("/api/pages")).pages; await open(r.id);
+  } catch (r) { $("note").textContent = r.json ? (await r.json()).detail : T[lang].fail; $("up").firstChild.textContent = T[lang].up; }
+  ev.target.value = "";
+};
+api("/api/pages").then(async r => { list = r.pages; canRead = r.can_read; drawNav(); if (list.length) await open(list[0].id); });
+</script>
+</body>
+</html>

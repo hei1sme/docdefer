@@ -104,6 +104,8 @@ def find(words, field, text, near_box):
             run = order[i : i + m]
             if len(run) < m or run[-1].line - run[0].line > 1:
                 break
+            if not _key(field, run[0].text) or not _key(field, run[-1].text):
+                continue  # a label or a currency sign at the end is not part of the value
             have = _key(field, " ".join(w.text for w in run))
             if not have or abs(len(have) - len(want)) > max(2, len(want) // 3):
                 continue

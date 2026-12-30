@@ -11,6 +11,9 @@ import sys
 
 from common import RES, ROOT, rows
 
+from docdefer.fields import FIELDS, MONEY
+from docdefer.fields import NAMES as NAME_FIELDS
+
 NAMES = {
     "rules|all": "OCR and rules, accept everything found",
     "rules|0.02|careful": "OCR and rules, threshold on OCR confidence",
@@ -163,16 +166,19 @@ def errors(t):
 def models(names):
     body = []
     for m in names:
-        d = load(f"dev-{m}.json")["exact_match"]["model"]
+        R = rows(RES / "fields" / m / "dev.jsonl")
+        share = lambda fs, R=R: st.mean(r["model_right"] for r in R if r["field"] in fs)  # noqa: E731
+        V = rows(RES / "vlm" / m / "dev.jsonl")
         body.append(
             [
                 m,
-                pct(d["all"]),
-                pct((d["seller_name"] + d["buyer_name"]) / 2),
-                pct((d["subtotal"] + d["vat_amount"] + d["total"]) / 3),
+                pct(share(FIELDS)),
+                pct(share(NAME_FIELDS)),
+                pct(share(MONEY)),
+                f"{st.median(r['seconds'] for r in V):.1f}",
             ]
         )
-    return table(["Model", "Exact match, development pages", "Names", "Amounts"], body)
+    return table(["Model", "Exact match", "Names", "Amounts", "Seconds per page"], body)
 
 
 def figure(t):
@@ -227,7 +233,7 @@ def main():
         "quality": split(t, "quality", "Image"),
         "kind": split(t, "kind", "Page content"),
         "field": split(t, "field", "Field"),
-        "models": models(sorted(p.stem[4:] for p in RES.glob("dev-*.json"))),
+        "models": models(sorted(p.parent.name for p in RES.glob("fields/*/dev.jsonl"))),
     }
     if (RES / f"cord-{a.model}.json").exists():
         parts["cord"] = methods(load(f"cord-{a.model}.json"))

@@ -101,7 +101,7 @@ def parse(raw: dict, size) -> dict:
     out, at = {}, 0
     for f in FIELDS:
         got = data.get(f)
-        if not got or not str(got.get("text", "")).strip():
+        if not got or got["text"].strip().lower() in ("", "null", "none"):  # it sometimes writes "null" as text
             out[f] = None
             continue
         key = joined.find(f'"{f}"', at)

@@ -94,6 +94,7 @@ def test_rules_read_a_plain_page():
 def test_agreeing_page_has_no_blocks_and_ocr_boxes():
     ev = evidence.collect(model_of(), words_of())
     assert all(not e["blocks"] and e["box_from"] == "ocr" and e["ocr_sim"] == 1 for e in ev.values())
+    assert ev["invoice_date"]["box"][0] > 100  # the box starts at the value, not at its label
     assert ev["total"]["words"] == 1 and ev["total"]["adds"] == 1
 
 
@@ -160,6 +161,8 @@ def test_parse_links_probabilities_to_the_right_value():
     assert got["seller_name"] is None and got["total"]["text"] == "1.100"
     assert got["total"]["box"] == (100, 400, 300, 500)
     assert got["total"]["p_min"] == pytest.approx(np.exp(-2.0), abs=1e-4)
+    word = '{"total": {"text": "null", "box": [1, 1, 1, 1]}}'
+    assert vlm.parse({"text": word, "tokens": [[word, 0.0]]}, (10, 10))["total"] is None
     assert vlm.parse({"text": "{broken", "tokens": []}, (10, 10)) == dict.fromkeys(FIELDS)
 
 

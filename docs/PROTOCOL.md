@@ -118,3 +118,8 @@ layouts and the rules. The numbers are expected to be better than on real invoic
 3. **Decisions made on development pages.** The 4B model was chosen (77.8% against 75.0% exact match, contradicted fields counted as wrong). Pages 1.4 times larger
    did not help on 14 pages (names 43% against 46%), so the size stays. One hard reason was added to the list above: a
    tax code that stands closer to the buyer than to the seller goes to a person.
+4. **Two bugs, fixed after the calibration run and before the test part was opened.** The model sometimes writes the word
+   "null" as a text; it now counts as nothing found (seen on 12 development fields). The box from OCR could include the
+   label beside the value; it now starts and ends at the value (seen on development boxes). The threshold was then
+   chosen again with the same rule. On the calibration part we also saw that most "two invoice numbers" alarms were
+   false. That was **not** changed, because calibration pages may only set the threshold.

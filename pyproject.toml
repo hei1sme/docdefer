@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docdefer"
+version = "0.1.0"
+description = "Vietnamese invoice extractor that links every value to its place on the page and passes uncertain fields to a person"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Le Nguyen Gia Hung" }]
+dependencies = [
+  "numpy>=1.26",
+  "pillow>=10",
+  "tesserocr>=2.9",   # its wheels carry the Tesseract library, so no system package is needed
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+bench = ["playwright>=1.48", "matplotlib>=3.8", "pyarrow>=16"]
+dev = ["pytest>=8", "ruff", "httpx>=0.27"]
+
+[project.scripts]
+docdefer = "docdefer.cli:main"
+
+[tool.setuptools]
+packages = ["docdefer"]
+package-data = { docdefer = ["static/*", "policy.json", "demo/*"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

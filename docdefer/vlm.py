@@ -29,12 +29,13 @@ with all Vietnamese marks:
 For each field give "text" and "box" as [left, top, right, bottom] of the value, in thousandths of the page.
 If a field is not printed on the page, write null. Do not calculate and do not guess. Answer in JSON on one line."""
 
-# A grammar instead of a JSON schema: no spaces and line ends, so about 40% fewer tokens per page.
+# A grammar instead of a JSON schema: one line, so about a quarter fewer tokens per page. The spaces matter: with
+# '"total":' and no space after it, the model answered null for every field.
 GRAMMAR = (
     'root ::= "{" '
-    + ' "," '.join(f'"\\"{f}\\":" v' for f in FIELDS)
+    + ' ", " '.join(f'"\\"{f}\\": " v' for f in FIELDS)
     + ' "}"\n'
-    + r"""v ::= "null" | "{\"text\":" s ",\"box\":[" n "," n "," n "," n "]}"
+    + r"""v ::= "null" | "{\"text\": " s ", \"box\": [" n ", " n ", " n ", " n "]}"
 s ::= "\"" c* "\""
 c ::= [^"\\\x7F\x00-\x1F] | "\\" ["\\/bfnrt]
 n ::= [0-9] [0-9]? [0-9]? [0-9]?

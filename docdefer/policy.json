@@ -1,1 +1,34 @@
-{"model":"none","target":0.02,"threshold":null,"weights":[0,0,0,0,0,0,0,0,0,0],"features":["p_min","p_mean","ocr_exact","ocr_sim","box_sim","rule_agrees","rule_differs","adds_up","is_name"]}
+{
+ "model": "4b-q4",
+ "target": 0.02,
+ "threshold": 0.5454937462262056,
+ "weights": [
+  -1.507952,
+  1.451454,
+  1.995737,
+  2.294905,
+  0.466661,
+  0.466374,
+  1.947826,
+  -0.79229,
+  1.618995,
+  -1.345108
+ ],
+ "features": [
+  "p_min",
+  "p_mean",
+  "ocr_exact",
+  "ocr_sim",
+  "box_sim",
+  "rule_agrees",
+  "rule_differs",
+  "adds_up",
+  "is_name"
+ ],
+ "calibrated_on": [
+  "freelance",
+  "pharmacy",
+  "receipt",
+  "restaurant"
+ ]
+}

@@ -279,25 +279,27 @@ def figure(t):
     matplotlib.use("svg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({"svg.hashsalt": "docdefer", "font.family": "DejaVu Sans", "font.size": 11})
+    plt.rcParams.update({"svg.hashsalt": "docdefer", "font.family": ["Manrope", "DejaVu Sans"], "font.size": 12,
+                         "text.color": "#152344", "axes.labelcolor": "#152344", "axes.edgecolor": "#152344",
+                         "xtick.color": "#152344", "ytick.color": "#152344", "figure.facecolor": "#EDF1F5", "axes.facecolor": "#EDF1F5"})
     fig, ax = plt.subplots(figsize=(8, 4.4))
-    style = {"probability": ("#b3530a", "Model's own probability"), "docdefer": ("#234e5c", "docdefer")}
+    style = {"probability": ("#FF6B5B", "Model's own probability"), "docdefer": ("#214CE8", "docdefer")}
     for c in t["curve"]:
         color, label = style[c["method"]]
         x, y = [100 * v for v in c["coverage"]], [100 * v for v in c["error"]]
         ax.plot(x, y, color=color, lw=2.4)
-        ax.annotate(label, (x[-1], y[-1]), xytext=(6, 0), textcoords="offset points", color=color, va="center")
+        ax.annotate(label, (x[-1], y[-1]), xytext=(6, 0), textcoords="offset points", va="center", weight="bold")
     m = t["methods"]["docdefer|0.02|careful"]
     if m["accepted"]:
-        ax.plot(100 * m["coverage"], 100 * m["error"], "o", color="#234e5c", ms=9)
+        ax.plot(100 * m["coverage"], 100 * m["error"], "o", color="#214CE8", ms=9)
         ax.annotate(
             "threshold in use",
             (100 * m["coverage"], 100 * m["error"]),
             xytext=(10, -13),
             textcoords="offset points",
         )
-    ax.axhline(2, color="#566469", lw=1, ls="--")
-    ax.text(1, 2.15, "target 2%", color="#566469")
+    ax.axhline(2, color="#152344", lw=1, ls="--")
+    ax.text(1, 2.15, "target 2%", color="#152344")
     ax.set(xlabel="Fields accepted without a person (%)", ylabel="Error among accepted fields (%)", xlim=(0, 118))
     ax.set_ylim(0)
     ax.set_xticks(range(0, 101, 20))

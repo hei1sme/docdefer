@@ -1,3 +1,5 @@
+![docdefer: an invoice with four accepted values and one passed to a person](docs/cover.png)
+
 # docdefer
 
 **A model reads your invoice. Which of its answers can you trust without looking?**

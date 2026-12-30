@@ -157,6 +157,21 @@ Made by `bench/tables.py` from the files in this folder.
 | **docdefer** | 22.8% | 13.6% | 5.6 to 23.2 | 9 of 66 |
 | docdefer, plain threshold | 22.8% | 13.6% | 5.6 to 23.2 | 9 of 66 |
 
+## precise
+
+| Wrong among | Four decimals, as stored | Every digit |
+|---|---:|---:|
+| surest 10% | 27 of 552 (4.9%) | 2 of 153 (1.3%) |
+| surest 20% | 27 of 552 (4.9%) | 10 of 270 (3.7%) |
+| surest 30% | 27 of 552 (4.9%) | 14 of 323 (4.3%) |
+| surest 40% | 27 of 552 (4.9%) | 18 of 398 (4.5%) |
+| surest 50% | 27 of 552 (4.9%) | 24 of 496 (4.8%) |
+| fields at exactly 100% | 552 | 153 |
+
+## precisetext
+
+The stored probabilities are rounded, which ties many fields at 100% and hurts this baseline. On 126 development pages we asked again and kept every digit. The surest 153 of 990 values then had 1.3% errors instead of 4.9% among the 552 tied ones, but the surest 270 already had 3.7%. So exact probabilities might let this baseline accept a small share of the fields, not nothing.
+
 ## headline
 
 **On five layout families it had never seen, docdefer accepted 73.9% of the fields by itself, and 1.9% of those were wrong** (24 of 1242, 95% interval 1.0 to 3.0). Accepting every answer of the same model would give 23.7% wrong. The target of 2% was met, but only just: the interval reaches above it.

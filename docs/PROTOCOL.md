@@ -123,3 +123,6 @@ layouts and the rules. The numbers are expected to be better than on real invoic
    label beside the value; it now starts and ends at the value (seen on development boxes). The threshold was then
    chosen again with the same rule. On the calibration part we also saw that most "two invoice numbers" alarms were
    false. That was **not** changed, because calibration pages may only set the threshold.
+5. **A side check, made after the test part was read.** Rounded probabilities create ties at 100%, which is unfair to the
+   baseline that uses only the probability. `bench/precise.py` measures this on development pages. No weight, threshold
+   or main table changed. The test part was evaluated once.

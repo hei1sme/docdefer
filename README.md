@@ -29,6 +29,12 @@ model's own confidence is not enough:
 Of 1079 values that the model gave with a probability of at least 99%, 80 were wrong or contradicted (7.4%). It was sure about the characters, not about the field.
 <!-- /sure -->
 
+One caution about the comparison:
+
+<!-- precisetext -->
+The stored probabilities are rounded, which ties many fields at 100% and hurts this baseline. On 126 development pages we asked again and kept every digit. The surest 153 of 990 values then had 1.3% errors instead of 4.9% among the 552 tied ones, but the surest 270 already had 3.7%. So exact probabilities might let this baseline accept a small share of the fields, not nothing.
+<!-- /precisetext -->
+
 All pages are synthetic. **Synthetic pages are easier than real ones**: no handwriting, stamps, folds or odd scans.
 Expect worse numbers on your invoices. Details, all tables and every accepted error: **[technical report](docs/REPORT.md)**.
 

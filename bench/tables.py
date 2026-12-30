@@ -260,6 +260,19 @@ def precise():
     return table(["Wrong among", "Four decimals, as stored", "Every digit"], body)
 
 
+def precise_text():
+    d = load("precise-dev.json")
+    e, o = d["exact"]["surest"], d["rounded"]["surest"]["0.1"]
+    a, b = e["0.1"], e["0.2"]
+    rate = lambda v: pct(v["errors"] / v["accepted"])  # noqa: E731
+    return (
+        f"The stored probabilities are rounded, which ties many fields at 100% and hurts this baseline. On {d['pages']} "
+        f"development pages we asked again and kept every digit. The surest {a['accepted']} of {d['exact']['fields']} values then "
+        f"had {rate(a)} errors instead of {rate(o)} among the {o['accepted']} tied ones, but the surest {b['accepted']} already "
+        f"had {rate(b)}. So exact probabilities might let this baseline accept a small share of the fields, not nothing."
+    )
+
+
 def figure(t):
     import matplotlib
 
@@ -317,6 +330,7 @@ def main():
         parts["cord"] = methods(load(f"cord-{a.model}.json"))
     if (RES / "precise-dev.json").exists():
         parts["precise"] = precise()
+        parts["precisetext"] = precise_text()
     parts |= facts(t, a.model)
     stale = []
     everything = "# All tables\n\nMade by `bench/tables.py` from the files in this folder.\n\n"

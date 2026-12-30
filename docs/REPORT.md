@@ -278,15 +278,23 @@ accepted errors: these receipts print one total and no amount before tax.
 
 ## 8. Side check: is it only rounding?
 
-@@PRECISE@@
+Partly. This check was made after the test part had been read. It uses development pages only and changed no weight and
+no threshold.
+
+<!-- precisetext -->
+The stored probabilities are rounded, which ties many fields at 100% and hurts this baseline. On 126 development pages we asked again and kept every digit. The surest 153 of 990 values then had 1.3% errors instead of 4.9% among the 552 tied ones, but the surest 270 already had 3.7%. So exact probabilities might let this baseline accept a small share of the fields, not nothing.
+<!-- /precisetext -->
 
 <!-- precise -->
 | Wrong among | Four decimals, as stored | Every digit |
 |---|---:|---:|
-| surest 10% | 7 of 108 (6.5%) | 1 of 45 (2.2%) |
-| surest 20% | 7 of 108 (6.5%) | 1 of 45 (2.2%) |
-| surest 30% | 7 of 108 (6.5%) | 4 of 72 (5.6%) |
-| surest 40% | 7 of 108 (6.5%) | 4 of 72 (5.6%) |
-| surest 50% | 7 of 108 (6.5%) | 4 of 84 (4.8%) |
-| fields at exactly 100% | 108 | 45 |
+| surest 10% | 27 of 552 (4.9%) | 2 of 153 (1.3%) |
+| surest 20% | 27 of 552 (4.9%) | 10 of 270 (3.7%) |
+| surest 30% | 27 of 552 (4.9%) | 14 of 323 (4.3%) |
+| surest 40% | 27 of 552 (4.9%) | 18 of 398 (4.5%) |
+| surest 50% | 27 of 552 (4.9%) | 24 of 496 (4.8%) |
+| fields at exactly 100% | 552 | 153 |
 <!-- /precise -->
+
+A row counts every field that ties with the last one, as a threshold would, so the four-decimal column cannot go below
+its tied group. The main tables keep the rounded baseline, because the calibration and test answers were stored that way.

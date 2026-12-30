@@ -1,0 +1,56 @@
+{
+ "pages": 126,
+ "same_text": 126,
+ "rounded": {
+  "fields": 990,
+  "at_100": 552,
+  "surest": {
+   "0.1": {
+    "accepted": 552,
+    "errors": 27
+   },
+   "0.2": {
+    "accepted": 552,
+    "errors": 27
+   },
+   "0.3": {
+    "accepted": 552,
+    "errors": 27
+   },
+   "0.4": {
+    "accepted": 552,
+    "errors": 27
+   },
+   "0.5": {
+    "accepted": 552,
+    "errors": 27
+   }
+  }
+ },
+ "exact": {
+  "fields": 990,
+  "at_100": 153,
+  "surest": {
+   "0.1": {
+    "accepted": 153,
+    "errors": 2
+   },
+   "0.2": {
+    "accepted": 270,
+    "errors": 10
+   },
+   "0.3": {
+    "accepted": 323,
+    "errors": 14
+   },
+   "0.4": {
+    "accepted": 398,
+    "errors": 18
+   },
+   "0.5": {
+    "accepted": 496,
+    "errors": 24
+   }
+  }
+ }
+}

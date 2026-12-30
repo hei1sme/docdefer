@@ -5,14 +5,29 @@
 docdefer reads Vietnamese invoices on your own computer. It links each of eight values to its place on the page, accepts the
 ones that other evidence supports, and passes the rest to a person with the reason.
 
-@@HEADLINE@@
+<!-- headline -->
+**On five layout families it had never seen, docdefer accepted 73.9% of the fields by itself, and 1.9% of those were wrong** (24 of 1242, 95% interval 1.0 to 3.0). Accepting every answer of the same model would give 23.7% wrong. The target of 2% was met, but only just: the interval reaches above it.
+<!-- /headline -->
 
 ![Error against share accepted](docs/curve.svg)
 
 <!-- methods -->
+| Method | Fields accepted | Error among accepted | 95% interval | Wrong |
+|---|---:|---:|---:|---:|
+| OCR and rules, accept everything found | 76.3% | 17.7% | 11.3 to 24.5 | 227 of 1282 |
+| OCR and rules, threshold on OCR confidence | 0% | – | – | accepts nothing |
+| Vision model, accept everything found | 99.3% | 23.7% | 20.8 to 27.1 | 396 of 1668 |
+| Vision model, threshold on its own probability | 0% | – | – | accepts nothing |
+| **docdefer** | 73.9% | 1.9% | 1.0 to 3.0 | 24 of 1242 |
+| docdefer, plain threshold | 73.9% | 1.9% | 1.0 to 3.0 | 24 of 1242 |
 <!-- /methods -->
 
-@@READING@@
+The dashes mean that no threshold passed the 2% rule on the calibration pages, so the method accepts nothing. Why the
+model's own confidence is not enough:
+
+<!-- sure -->
+Of 1079 values that the model gave with a probability of at least 99%, 80 were wrong or contradicted (7.4%). It was sure about the characters, not about the field.
+<!-- /sure -->
 
 All pages are synthetic. **Synthetic pages are easier than real ones**: no handwriting, stamps, folds or odd scans.
 Expect worse numbers on your invoices. Details, all tables and every accepted error: **[technical report](docs/REPORT.md)**.
@@ -28,7 +43,7 @@ pip install -e .
 docdefer demo
 ```
 
-Open http://127.0.0.1:8430. The demo shows @@NDEMO@@ test pages with **saved** model answers; no model runs. Green fields were
+Open http://127.0.0.1:8430. The demo shows eight test pages with **saved** model answers; no model runs. Green fields were
 accepted, orange fields wait for you. Select a field to see its place on the page, confirm or correct it, and
 download the log. The page speaks Vietnamese and English.
 
@@ -36,7 +51,7 @@ download the log. The page speaks Vietnamese and English.
 
 ## Read your own invoices
 
-You need a GPU with about @@VRAM@@ GB of free memory, or patience on a CPU (not tested).
+You need a GPU with about 4.5 GB of free memory, or patience on a CPU (not tested).
 
 ```bash
 docdefer setup                       # downloads the model and the OCR data, about 3 GB, and checks their hashes
@@ -77,7 +92,21 @@ invoices that come from the same source as the calibration pages. Yours do not.
 
 ## What did not work
 
-@@FAILED@@
+<!-- failed -->
+- **Missing fields.** 11 of the 24 accepted errors are on pages where a field is missing. The model then takes a neighbour, such as a waybill or contract number. OCR reads the same number and agrees, because the number is really there.
+- **The model's own probability.** On the calibration pages even the strictest step accepted 676 fields with 37 errors (5.5%), so no threshold on it reached 2%.
+- **Names.** The model copied only 35.2% of the names exactly, mostly because of Vietnamese marks. docdefer sends 70.5% of the names to a person.
+- **Amounts in words.** 4 of 9 pages where the words and the figures differ were not noticed, because OCR could not read the words well enough.
+- **A 1% target.** The threshold for 1% gave 1.6% on the new families.
+- **Two invoice numbers.** On the calibration pages 42 of 50 such alarms were false. They cost time, not correctness.
+- **Labels copied with the value.** 58 of 60 illegal values were a label and the value together, such as "MST: 0312…". They go to a person although the digits may be right.
+<!-- /failed -->
+
+And on real photos:
+
+<!-- cordtext -->
+On 100 real photos of Indonesian receipts, with nothing changed, docdefer accepted 22.8% of the amounts and 13.6% of those were wrong (9 of 66). In 9 of the 9 errors the receipt has no such field and the tool returned another amount, usually the total as the amount before tax; no accepted value was wrong when the field exists. The model also returned nothing for 115 of 192 labelled amounts. **The threshold does not travel to another country and a real camera.**
+<!-- /cordtext -->
 
 ## Limits
 

@@ -156,3 +156,25 @@ Made by `bench/tables.py` from the files in this folder.
 | Vision model, threshold on its own probability | 0% | – | – | accepts nothing |
 | **docdefer** | 22.8% | 13.6% | 5.6 to 23.2 | 9 of 66 |
 | docdefer, plain threshold | 22.8% | 13.6% | 5.6 to 23.2 | 9 of 66 |
+
+## headline
+
+**On five layout families it had never seen, docdefer accepted 73.9% of the fields by itself, and 1.9% of those were wrong** (24 of 1242, 95% interval 1.0 to 3.0). Accepting every answer of the same model would give 23.7% wrong. The target of 2% was met, but only just: the interval reaches above it.
+
+## sure
+
+Of 1079 values that the model gave with a probability of at least 99%, 80 were wrong or contradicted (7.4%). It was sure about the characters, not about the field.
+
+## failed
+
+- **Missing fields.** 11 of the 24 accepted errors are on pages where a field is missing. The model then takes a neighbour, such as a waybill or contract number. OCR reads the same number and agrees, because the number is really there.
+- **The model's own probability.** On the calibration pages even the strictest step accepted 676 fields with 37 errors (5.5%), so no threshold on it reached 2%.
+- **Names.** The model copied only 35.2% of the names exactly, mostly because of Vietnamese marks. docdefer sends 70.5% of the names to a person.
+- **Amounts in words.** 4 of 9 pages where the words and the figures differ were not noticed, because OCR could not read the words well enough.
+- **A 1% target.** The threshold for 1% gave 1.6% on the new families.
+- **Two invoice numbers.** On the calibration pages 42 of 50 such alarms were false. They cost time, not correctness.
+- **Labels copied with the value.** 58 of 60 illegal values were a label and the value together, such as "MST: 0312…". They go to a person although the digits may be right.
+
+## cordtext
+
+On 100 real photos of Indonesian receipts, with nothing changed, docdefer accepted 22.8% of the amounts and 13.6% of those were wrong (9 of 66). In 9 of the 9 errors the receipt has no such field and the tool returned another amount, usually the total as the amount before tax; no accepted value was wrong when the field exists. The model also returned nothing for 115 of 192 labelled amounts. **The threshold does not travel to another country and a real camera.**

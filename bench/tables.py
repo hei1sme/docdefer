@@ -181,6 +181,71 @@ def models(names):
     return table(["Model", "Exact match", "Names", "Amounts", "Seconds per page"], body)
 
 
+def facts(t, model):
+    """Sentences with numbers, so that prose cannot drift away from the results."""
+    m, every = t["methods"]["docdefer|0.02|careful"], t["methods"]["model|all"]
+    lo, hi = m["error_ci"]
+    met = m["error"] <= 0.02
+    verdict = "The target of 2% was met" if met else "**The target of 2% was missed**"
+    if met and hi > 0.02:
+        verdict += ", but only just: the interval reaches above it"
+    out = {}
+    out["headline"] = (
+        f"**On five layout families it had never seen, docdefer accepted {pct(m['coverage'])} of the fields by itself, "
+        f"and {pct(m['error'])} of those were wrong** ({m['errors']} of {m['accepted']}, 95% interval {ci(m['error_ci'])}). "
+        f"Accepting every answer of the same model would give {pct(every['error'])} wrong. {verdict}."
+    )
+    sure = t["sure_but_wrong"]
+    out["sure"] = (
+        f"Of {sure['fields']} values that the model gave with a probability of at least 99%, {sure['wrong']} were wrong or "
+        f"contradicted ({pct(sure['wrong'] / sure['fields'])}). It was sure about the characters, not about the field."
+    )
+    cal = load(f"calibration-{model}.json")["thresholds"]["probability|0.02|careful"]["trail"][0]
+    R = rows(RES / "fields" / model / "test.jsonl")
+    wrong_ids = t["accepted_errors"]
+    gone = [e for e in wrong_ids if e["kind"] == "missing"]
+    spelled = [r for r in R if r["kind"] == "words" and r["field"] == "total"]
+    missed = sum(e["kind"] == "words" and e["field"] == "total" for e in wrong_ids)
+    names = [t["methods"]["docdefer|0.02|careful"]["by_field"][f] for f in NAME_FIELDS]
+    exact_names = st.mean(t["exact_match"]["model"][f] for f in NAME_FIELDS)
+    twice = [r for r in rows(RES / "fields" / model / "calib.jsonl") if "twice" in r["evidence"]["blocks"]]
+    illegal = [r for r in R if "format" in r["evidence"]["blocks"]]
+    label = sum(bool(re.match(r"\s*[^\W\d].*\d{4}", r["evidence"]["text"])) for r in illegal)
+    one = t["methods"]["docdefer|0.01|careful"]
+    out["failed"] = "\n".join(
+        [
+            f"- **Missing fields.** {len(gone)} of the {len(wrong_ids)} accepted errors are on pages where a field is missing. The "
+            "model then takes a neighbour, such as a waybill or contract number. OCR reads the same number and agrees, "
+            "because the number is really there.",
+            f"- **The model's own probability.** On the calibration pages even the strictest step accepted {cal['accepted']} fields "
+            f"with {cal['errors']} errors ({pct(cal['errors'] / cal['accepted'])}), so no threshold on it reached 2%.",
+            f"- **Names.** The model copied only {pct(exact_names)} of the names exactly, mostly because of Vietnamese marks. "
+            f"docdefer sends {pct(1 - sum(n['accepted'] for n in names) / sum(n['fields'] for n in names))} of the names to a person.",
+            f"- **Amounts in words.** {missed} of {len(spelled)} pages where the words and the figures differ were not noticed, "
+            "because OCR could not read the words well enough.",
+            f"- **A 1% target.** The threshold for 1% gave {pct(one['error'])} on the new families.",
+            f"- **Two invoice numbers.** On the calibration pages {sum(not r['conflict'] for r in twice)} of {len(twice)} such alarms "
+            "were false. They cost time, not correctness.",
+            f"- **Labels copied with the value.** {label} of {len(illegal)} illegal values were a label and the value together, such as "
+            '"MST: 0312…". They go to a person although the digits may be right.',
+        ]
+    )
+    C = rows(RES / "fields" / model / "cord.jsonl")
+    c = load(f"cord-{model}.json")["methods"]["docdefer|0.02|careful"]
+    taken = load(f"cord-{model}.json")["accepted_errors"]
+    absent = sum(e["want"] is None for e in taken)
+    lost = [r for r in C if r["want"] is not None]
+    out["cordtext"] = (
+        f"On 100 real photos of Indonesian receipts, with nothing changed, docdefer accepted {pct(c['coverage'])} of the amounts "
+        f"and {pct(c['error'])} of those were wrong ({c['errors']} of {c['accepted']}). In {absent} of the {c['errors']} errors the "
+        "receipt has no such field and the tool returned another amount, usually the total as the amount before tax; "
+        f"{'no accepted value was wrong when the field exists' if absent == c['errors'] else 'the rest were misread'}. The model "
+        f"also returned nothing for {sum(not r['evidence']['text'] for r in lost)} of {len(lost)} labelled amounts. "
+        "**The threshold does not travel to another country and a real camera.**"
+    )
+    return out
+
+
 def figure(t):
     import matplotlib
 
@@ -237,6 +302,7 @@ def main():
     }
     if (RES / f"cord-{a.model}.json").exists():
         parts["cord"] = methods(load(f"cord-{a.model}.json"))
+    parts |= facts(t, a.model)
     stale = []
     everything = "# All tables\n\nMade by `bench/tables.py` from the files in this folder.\n\n"
     everything += "\n\n".join(f"## {k}\n\n{v}" for k, v in parts.items()) + "\n"
@@ -247,7 +313,7 @@ def main():
             text = path.read_text("utf-8")
             for k, v in parts.items():
                 text = re.sub(
-                    rf"(<!-- {k} -->\n).*?(\n<!-- /{k} -->)", lambda m, v=v: m[1] + v + m[2], text, flags=re.S
+                    rf"(<!-- {k} -->\n).*?(<!-- /{k} -->)", lambda m, v=v: m[1] + v + "\n" + m[2], text, flags=re.S
                 )
             files[path] = text
     for path, text in files.items():

@@ -1,11 +1,15 @@
 """Ask Qwen3-VL, through a local llama.cpp server, for every field and its place on the page."""
 
 import base64
+import ctypes
 import io
 import json
 import math
 import os
+import signal
+import socket
 import subprocess
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -118,6 +122,14 @@ def parse(raw: dict, size) -> dict:
     return out
 
 
+def _die_with_parent():
+    """Linux only: when docdefer is killed, the server must not stay behind and keep the GPU."""
+    try:
+        ctypes.CDLL(None).prctl(1, signal.SIGTERM)
+    except (OSError, AttributeError):
+        pass
+
+
 class Server:
     """Starts llama-server for the time of a `with` block."""
 
@@ -135,6 +147,9 @@ class Server:
         for p in (self.binary, self.model, self.mmproj):
             if not p.exists():
                 raise FileNotFoundError(f"{p} is missing. Run `docdefer setup`, or see the README.")
+        with socket.socket() as probe:
+            if probe.connect_ex(("127.0.0.1", self.port)) == 0:
+                raise RuntimeError(f"port {self.port} is in use, maybe by an older llama-server")
         env = dict(os.environ)
         top = self.binary.resolve().parent.parent
         libs = sorted({str(p.parent) for p in top.glob("**/lib*.so*")})
@@ -144,7 +159,13 @@ class Server:
         cmd += ["--cache-ram", "0"]  # pages share no prompt; the default cache takes 8 GB of RAM
         cmd += ["--host", "127.0.0.1", "--port", str(self.port)]
         out = open(self.log, "ab") if self.log else subprocess.DEVNULL
-        self.proc = subprocess.Popen(cmd, env=env, stdout=out, stderr=subprocess.STDOUT)
+        self.proc = subprocess.Popen(
+            cmd,
+            env=env,
+            stdout=out,
+            stderr=subprocess.STDOUT,
+            preexec_fn=_die_with_parent if sys.platform == "linux" else None,
+        )
         for _ in range(240):
             if self.proc.poll() is not None:
                 raise RuntimeError(f"llama-server stopped while starting; log: {self.log}")

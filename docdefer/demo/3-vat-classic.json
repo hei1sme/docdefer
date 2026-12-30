@@ -1,0 +1,268 @@
+{
+ "source": "vat_classic-0-12",
+ "size": [
+  1240,
+  1754
+ ],
+ "fields": {
+  "seller_name": {
+   "text": "Công ty TNHH MTV Sóc Nghi Ngợi",
+   "value": "công ty tnhh mtv sóc nghi ngợi",
+   "model_box": [
+    124.0,
+    198.2,
+    595.2,
+    228.0
+   ],
+   "box": [
+    228,
+    200,
+    591,
+    223
+   ],
+   "box_from": "ocr",
+   "p_min": 0.75616,
+   "p_mean": 0.93944,
+   "ocr_sim": 0.9667,
+   "ocr_conf": 0.928,
+   "ocr_text": "Công ty TNHH MTV Sóc Nghĩ Ngợi",
+   "box_sim": 0.8406,
+   "rule": -1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.12178,
+   "decision": "review",
+   "reasons": [
+    "ocr_differs",
+    "rule_differs",
+    "model_unsure"
+   ]
+  },
+  "seller_tax_id": {
+   "text": "0104709798",
+   "value": "0104709798",
+   "model_box": [
+    124.0,
+    228.0,
+    396.8,
+    256.1
+   ],
+   "box": [
+    269,
+    236,
+    397,
+    253
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.964,
+   "ocr_text": "0104709798",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9992,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_no": {
+   "text": "00065505",
+   "value": "00065505",
+   "model_box": [
+    1041.6,
+    93.0,
+    1171.8,
+    119.3
+   ],
+   "box": [
+    1073,
+    97,
+    1175,
+    114
+   ],
+   "box_from": "ocr",
+   "p_min": 0.9998,
+   "p_mean": 0.99998,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.749,
+   "ocr_text": "00065505",
+   "box_sim": 0.8889,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99906,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_date": {
+   "text": "08-01-2026",
+   "value": "2026-01-08",
+   "model_box": [
+    365.8,
+    140.3,
+    539.4,
+    166.6
+   ],
+   "box": [
+    421,
+    144,
+    539,
+    161
+   ],
+   "box_from": "ocr",
+   "p_min": 0.95466,
+   "p_mean": 0.99537,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.962,
+   "ocr_text": "08-01-2026",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99401,
+   "decision": "accept",
+   "reasons": []
+  },
+  "buyer_name": {
+   "text": "Đỗ Minh Thư",
+   "value": "đỗ minh thư",
+   "model_box": [
+    124.0,
+    356.1,
+    279.0,
+    382.4
+   ],
+   "box": [
+    144,
+    354,
+    281,
+    378
+   ],
+   "box_from": "ocr",
+   "p_min": 0.98876,
+   "p_mean": 0.99666,
+   "ocr_sim": 0.9091,
+   "ocr_conf": 0.912,
+   "ocr_text": "Đỗ Minh Thử",
+   "box_sim": 0.7692,
+   "rule": -1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.31594,
+   "decision": "review",
+   "reasons": [
+    "ocr_differs",
+    "rule_differs"
+   ]
+  },
+  "subtotal": {
+   "text": "20.763.500",
+   "value": 20763500,
+   "model_box": [
+    818.4,
+    692.8,
+    1171.8,
+    719.1
+   ],
+   "box": [
+    1051,
+    699,
+    1164,
+    716
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.933,
+   "ocr_text": "20.763.500",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [
+    "sum"
+   ],
+   "score": 0.0,
+   "decision": "review",
+   "reasons": [
+    "sum"
+   ]
+  },
+  "vat_amount": {
+   "text": "1.661.080",
+   "value": 1661080,
+   "model_box": [
+    930.0,
+    724.4,
+    1171.8,
+    750.7
+   ],
+   "box": [
+    1064,
+    732,
+    1164,
+    749
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.933,
+   "ocr_text": "1.661.080",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [
+    "sum"
+   ],
+   "score": 0.0,
+   "decision": "review",
+   "reasons": [
+    "sum"
+   ]
+  },
+  "total": {
+   "text": "22.426.580",
+   "value": 22426580,
+   "model_box": [
+    818.4,
+    756.0,
+    1171.8,
+    784.0
+   ],
+   "box": [
+    1035,
+    767,
+    1162,
+    785
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.933,
+   "ocr_text": "22.426.580",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [
+    "sum"
+   ],
+   "score": 0.0,
+   "decision": "review",
+   "reasons": [
+    "sum"
+   ]
+  }
+ }
+}

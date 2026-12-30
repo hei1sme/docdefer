@@ -1,0 +1,260 @@
+{
+ "source": "utility-0-07",
+ "size": [
+  1240,
+  1500
+ ],
+ "fields": {
+  "seller_name": {
+   "text": "Công ty TNHH Thương mại Dịch vụ Gấu Biết Bay",
+   "value": "công ty tnhh thương mại dịch vụ gấu biết bay",
+   "model_box": [
+    54.6,
+    57.0,
+    570.4,
+    85.5
+   ],
+   "box": [
+    57,
+    65,
+    566,
+    85
+   ],
+   "box_from": "ocr",
+   "p_min": 0.95906,
+   "p_mean": 0.99448,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.226,
+   "ocr_text": "Công ty TNHH Thương mại Dịch vụ Gấu Biết Bay",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.98249,
+   "decision": "accept",
+   "reasons": []
+  },
+  "seller_tax_id": {
+   "text": "MST: 0281828219",
+   "value": null,
+   "model_box": [
+    54.6,
+    91.5,
+    199.6,
+    112.5
+   ],
+   "box": [
+    105,
+    97,
+    199,
+    110
+   ],
+   "box_from": "ocr",
+   "p_min": 0.92691,
+   "p_mean": 0.99459,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.801,
+   "ocr_text": "0281828219",
+   "box_sim": 0.9524,
+   "rule": 0,
+   "adds": 0,
+   "words": 0,
+   "blocks": [
+    "format"
+   ],
+   "score": 0.0,
+   "decision": "review",
+   "reasons": [
+    "format"
+   ]
+  },
+  "invoice_no": {
+   "text": "Số hóa đơn: 090358",
+   "value": null,
+   "model_box": [
+    1028.0,
+    57.0,
+    1183.0,
+    79.5
+   ],
+   "box": [
+    1028.0,
+    57.0,
+    1183.0,
+    79.5
+   ],
+   "box_from": "model",
+   "p_min": 0.9989,
+   "p_mean": 0.99983,
+   "ocr_sim": 0.4444,
+   "ocr_conf": 0.766,
+   "ocr_text": "tháng 08 nằm",
+   "box_sim": 0.3077,
+   "rule": 0,
+   "adds": 0,
+   "words": 0,
+   "blocks": [
+    "format"
+   ],
+   "score": 0.0,
+   "decision": "review",
+   "reasons": [
+    "format"
+   ]
+  },
+  "invoice_date": {
+   "text": "Ngày phát hành 26 tháng 12 năm 2026",
+   "value": "2026-12-26",
+   "model_box": [
+    880.4,
+    85.5,
+    1183.0,
+    109.5
+   ],
+   "box": [
+    880.4,
+    85.5,
+    1183.0,
+    109.5
+   ],
+   "box_from": "model",
+   "p_min": 0.9996,
+   "p_mean": 0.99997,
+   "ocr_sim": 0.0,
+   "ocr_conf": 0.0,
+   "ocr_text": "",
+   "box_sim": 1.0,
+   "rule": 0,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.91791,
+   "decision": "accept",
+   "reasons": []
+  },
+  "buyer_name": {
+   "text": "Phạm Ngọc Nháp",
+   "value": "phạm ngọc nháp",
+   "model_box": [
+    54.6,
+    217.5,
+    324.9,
+    243.0
+   ],
+   "box": [
+    54.6,
+    217.5,
+    324.9,
+    243.0
+   ],
+   "box_from": "model",
+   "p_min": 0.57293,
+   "p_mean": 0.89378,
+   "ocr_sim": 0.5185,
+   "ocr_conf": 0.03,
+   "ocr_text": "Mộng tình Cáa",
+   "box_sim": 0.0,
+   "rule": 0,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.15181,
+   "decision": "review",
+   "reasons": [
+    "ocr_differs",
+    "model_unsure"
+   ]
+  },
+  "subtotal": {
+   "text": "15.494.000 đ",
+   "value": 15494000,
+   "model_box": [
+    1062.7,
+    334.5,
+    1183.0,
+    358.5
+   ],
+   "box": [
+    1062.7,
+    334.5,
+    1183.0,
+    358.5
+   ],
+   "box_from": "model",
+   "p_min": 0.91338,
+   "p_mean": 0.99179,
+   "ocr_sim": 0.75,
+   "ocr_conf": 0.598,
+   "ocr_text": "15.494 099",
+   "box_sim": 0.7059,
+   "rule": 0,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.88986,
+   "decision": "accept",
+   "reasons": []
+  },
+  "vat_amount": {
+   "text": "1.549.400 đ",
+   "value": 1549400,
+   "model_box": [
+    1062.7,
+    390.0,
+    1183.0,
+    414.0
+   ],
+   "box": [
+    1071,
+    339,
+    1122,
+    365
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 0.8333,
+   "ocr_conf": 0.598,
+   "ocr_text": "15.494",
+   "box_sim": 0.6667,
+   "rule": 0,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.98745,
+   "decision": "accept",
+   "reasons": []
+  },
+  "total": {
+   "text": "17.043.400 đ",
+   "value": 17043400,
+   "model_box": [
+    1062.7,
+    418.5,
+    1183.0,
+    442.5
+   ],
+   "box": [
+    1062.7,
+    418.5,
+    1183.0,
+    442.5
+   ],
+   "box_from": "model",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 0.75,
+   "ocr_conf": 0.64,
+   "ocr_text": "17.041.409",
+   "box_sim": 0.75,
+   "rule": 0,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9875,
+   "decision": "accept",
+   "reasons": []
+  }
+ }
+}

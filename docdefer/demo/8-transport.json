@@ -1,0 +1,255 @@
+{
+ "source": "transport-1-12",
+ "size": [
+  1240,
+  1500
+ ],
+ "fields": {
+  "seller_name": {
+   "text": "Công ty TNHH Thương mại Dịch vụ Dẻ Vội Vàng",
+   "value": "công ty tnhh thương mại dịch vụ dẻ vội vàng",
+   "model_box": [
+    83.1,
+    160.5,
+    595.2,
+    214.5
+   ],
+   "box": [
+    83.1,
+    160.5,
+    595.2,
+    214.5
+   ],
+   "box_from": "model",
+   "p_min": 0.32854,
+   "p_mean": 0.88681,
+   "ocr_sim": 0.6364,
+   "ocr_conf": 0.786,
+   "ocr_text": "Công ty TNHH Thương mại. Nơi nhận Số 97 đường",
+   "box_sim": 0.8,
+   "rule": 0,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.17526,
+   "decision": "review",
+   "reasons": [
+    "ocr_differs",
+    "model_unsure"
+   ]
+  },
+  "seller_tax_id": {
+   "text": "0393311283",
+   "value": "0393311283",
+   "model_box": [
+    83.1,
+    220.5,
+    353.4,
+    244.5
+   ],
+   "box": [
+    209,
+    225,
+    352,
+    241
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.957,
+   "ocr_text": "0393311283",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9992,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_no": {
+   "text": "VD053385078",
+   "value": "VD053385078",
+   "model_box": [
+    637.4,
+    250.5,
+    932.5,
+    274.5
+   ],
+   "box": [
+    769,
+    255,
+    933,
+    271
+   ],
+   "box_from": "ocr",
+   "p_min": 0.99471,
+   "p_mean": 0.99947,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.924,
+   "ocr_text": "VD053385078",
+   "box_sim": 0.8462,
+   "rule": 0,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9828,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_date": {
+   "text": "09.11.2026",
+   "value": "2026-11-09",
+   "model_box": [
+    637.4,
+    220.5,
+    963.5,
+    244.5
+   ],
+   "box": [
+    831,
+    225,
+    962,
+    241
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.958,
+   "ocr_text": "09.11.2026",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9992,
+   "decision": "accept",
+   "reasons": []
+  },
+  "buyer_name": {
+   "text": "Số 97 đường Không Có Thật, phường Mơ, tỉnh Giá Định",
+   "value": "số 97 đường không có thật, phường mơ, tỉnh giá định",
+   "model_box": [
+    637.4,
+    160.5,
+    1078.8,
+    214.5
+   ],
+   "box": [
+    637.4,
+    160.5,
+    1078.8,
+    214.5
+   ],
+   "box_from": "model",
+   "p_min": 0.68134,
+   "p_mean": 0.94078,
+   "ocr_sim": 0.7027,
+   "ocr_conf": 0.896,
+   "ocr_text": "đường Không Có Thật, Dịch vụ Dế Vội Vàng phường Mơ, tỉnh Giả",
+   "box_sim": 0.9009,
+   "rule": 0,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.22891,
+   "decision": "review",
+   "reasons": [
+    "ocr_differs",
+    "model_unsure"
+   ]
+  },
+  "subtotal": {
+   "text": "12.540.000",
+   "value": 12540000,
+   "model_box": [
+    637.4,
+    511.5,
+    1153.2,
+    535.5
+   ],
+   "box": [
+    1025,
+    516,
+    1154,
+    532
+   ],
+   "box_from": "ocr",
+   "p_min": 0.9984,
+   "p_mean": 0.99984,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.965,
+   "ocr_text": "12.540.000",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9997,
+   "decision": "accept",
+   "reasons": []
+  },
+  "vat_amount": {
+   "text": "1.003.200",
+   "value": 1003200,
+   "model_box": [
+    637.4,
+    541.5,
+    1153.2,
+    565.5
+   ],
+   "box": [
+    1039,
+    547,
+    1154,
+    563
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.968,
+   "ocr_text": "1.003.200",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99984,
+   "decision": "accept",
+   "reasons": []
+  },
+  "total": {
+   "text": "13.543.200",
+   "value": 13543200,
+   "model_box": [
+    637.4,
+    571.5,
+    1153.2,
+    595.5
+   ],
+   "box": [
+    1009,
+    579,
+    1154,
+    596
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.968,
+   "ocr_text": "13.543.200",
+   "box_sim": 1.0,
+   "rule": 0,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99888,
+   "decision": "accept",
+   "reasons": []
+  }
+ }
+}

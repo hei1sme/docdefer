@@ -169,7 +169,7 @@ Of 1079 values that the model gave with a probability of at least 99%, 80 were w
 
 - **Missing fields.** 11 of the 24 accepted errors are on pages where a field is missing. The model then takes a neighbour, such as a waybill or contract number. OCR reads the same number and agrees, because the number is really there.
 - **The model's own probability.** On the calibration pages even the strictest step accepted 676 fields with 37 errors (5.5%), so no threshold on it reached 2%.
-- **Names.** The model copied only 35.2% of the names exactly, mostly because of Vietnamese marks. docdefer sends 70.5% of the names to a person.
+- **Names.** The model copied only 35.2% of the names exactly. 231 of 269 wrong names differ only in Vietnamese marks. docdefer sends 70.5% of the names to a person.
 - **Amounts in words.** 4 of 9 pages where the words and the figures differ were not noticed, because OCR could not read the words well enough.
 - **A 1% target.** The threshold for 1% gave 1.6% on the new families.
 - **Two invoice numbers.** On the calibration pages 42 of 50 such alarms were false. They cost time, not correctness.
@@ -177,4 +177,4 @@ Of 1079 values that the model gave with a probability of at least 99%, 80 were w
 
 ## cordtext
 
-On 100 real photos of Indonesian receipts, with nothing changed, docdefer accepted 22.8% of the amounts and 13.6% of those were wrong (9 of 66). In 9 of the 9 errors the receipt has no such field and the tool returned another amount, usually the total as the amount before tax; no accepted value was wrong when the field exists. The model also returned nothing for 115 of 192 labelled amounts. **The threshold does not travel to another country and a real camera.**
+On 100 real photos of Indonesian receipts, with nothing changed, docdefer accepted 22.8% of the amounts and 13.6% of those were wrong (9 of 66). In all of these errors the receipt has no such field and the tool returned another amount, usually the total as the amount before tax; no accepted value was wrong when the field exists. The model also returned nothing for 115 of 192 labelled amounts. **The threshold does not travel to another country and a real camera.**

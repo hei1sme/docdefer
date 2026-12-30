@@ -13,6 +13,7 @@ from common import RES, ROOT, rows
 
 from docdefer.fields import FIELDS, MONEY
 from docdefer.fields import NAMES as NAME_FIELDS
+from docdefer.rules import plain
 
 NAMES = {
     "rules|all": "OCR and rules, accept everything found",
@@ -207,6 +208,8 @@ def facts(t, model):
     spelled = [r for r in R if r["kind"] == "words" and r["field"] == "total"]
     missed = sum(e["kind"] == "words" and e["field"] == "total" for e in wrong_ids)
     names = [t["methods"]["docdefer|0.02|careful"]["by_field"][f] for f in NAME_FIELDS]
+    bad = [r for r in R if r["field"] in NAME_FIELDS and r["want"] and r["evidence"]["value"] and not r["model_right"]]
+    marks = sum(plain(r["want"]) == plain(r["evidence"]["value"]) for r in bad)
     exact_names = st.mean(t["exact_match"]["model"][f] for f in NAME_FIELDS)
     twice = [r for r in rows(RES / "fields" / model / "calib.jsonl") if "twice" in r["evidence"]["blocks"]]
     illegal = [r for r in R if "format" in r["evidence"]["blocks"]]
@@ -219,7 +222,7 @@ def facts(t, model):
             "because the number is really there.",
             f"- **The model's own probability.** On the calibration pages even the strictest step accepted {cal['accepted']} fields "
             f"with {cal['errors']} errors ({pct(cal['errors'] / cal['accepted'])}), so no threshold on it reached 2%.",
-            f"- **Names.** The model copied only {pct(exact_names)} of the names exactly, mostly because of Vietnamese marks. "
+            f"- **Names.** The model copied only {pct(exact_names)} of the names exactly. {marks} of {len(bad)} wrong names differ only in Vietnamese marks. "
             f"docdefer sends {pct(1 - sum(n['accepted'] for n in names) / sum(n['fields'] for n in names))} of the names to a person.",
             f"- **Amounts in words.** {missed} of {len(spelled)} pages where the words and the figures differ were not noticed, "
             "because OCR could not read the words well enough.",
@@ -237,7 +240,7 @@ def facts(t, model):
     lost = [r for r in C if r["want"] is not None]
     out["cordtext"] = (
         f"On 100 real photos of Indonesian receipts, with nothing changed, docdefer accepted {pct(c['coverage'])} of the amounts "
-        f"and {pct(c['error'])} of those were wrong ({c['errors']} of {c['accepted']}). In {absent} of the {c['errors']} errors the "
+        f"and {pct(c['error'])} of those were wrong ({c['errors']} of {c['accepted']}). In {'all' if absent == c['errors'] else absent} of these errors the "
         "receipt has no such field and the tool returned another amount, usually the total as the amount before tax; "
         f"{'no accepted value was wrong when the field exists' if absent == c['errors'] else 'the rest were misread'}. The model "
         f"also returned nothing for {sum(not r['evidence']['text'] for r in lost)} of {len(lost)} labelled amounts. "
@@ -266,9 +269,8 @@ def figure(t):
         ax.annotate(
             "threshold in use",
             (100 * m["coverage"], 100 * m["error"]),
-            xytext=(-8, 14),
+            xytext=(12, -4),
             textcoords="offset points",
-            ha="right",
         )
     ax.axhline(2, color="#566469", lw=1, ls="--")
     ax.text(1, 2.15, "target 2%", color="#566469")

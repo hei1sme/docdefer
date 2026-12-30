@@ -1,0 +1,253 @@
+{
+ "source": "landscape-1-03",
+ "size": [
+  1754,
+  1240
+ ],
+ "fields": {
+  "seller_name": {
+   "text": "Công ty TNHH Mèo Tập Yoga",
+   "value": "công ty tnhh mèo tập yoga",
+   "model_box": [
+    622.7,
+    145.1,
+    1024.3,
+    169.9
+   ],
+   "box": [
+    738,
+    151,
+    1026,
+    170
+   ],
+   "box_from": "ocr",
+   "p_min": 0.75495,
+   "p_mean": 0.97014,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.922,
+   "ocr_text": "Công ty TNHH Mèo Tập Yoga",
+   "box_sim": 0.8197,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.96275,
+   "decision": "accept",
+   "reasons": []
+  },
+  "seller_tax_id": {
+   "text": "0395649808",
+   "value": "0395649808",
+   "model_box": [
+    622.7,
+    176.1,
+    947.2,
+    200.9
+   ],
+   "box": [
+    828,
+    183,
+    944,
+    197
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.963,
+   "ocr_text": "0395649808",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9992,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_no": {
+   "text": "087695",
+   "value": "087695",
+   "model_box": [
+    66.7,
+    145.1,
+    259.6,
+    169.9
+   ],
+   "box": [
+    193,
+    152,
+    262,
+    166
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.968,
+   "ocr_text": "087695",
+   "box_sim": 0.75,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99914,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_date": {
+   "text": "07-08-2026",
+   "value": "2026-08-07",
+   "model_box": [
+    66.7,
+    176.1,
+    263.1,
+    200.9
+   ],
+   "box": [
+    166,
+    183,
+    272,
+    197
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.961,
+   "ocr_text": "07-08-2026",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9992,
+   "decision": "accept",
+   "reasons": []
+  },
+  "buyer_name": {
+   "text": "Trần Thị Nháp",
+   "value": "trần thị nháp",
+   "model_box": [
+    1175.2,
+    145.1,
+    1415.5,
+    169.9
+   ],
+   "box": [
+    1276,
+    150,
+    1415,
+    170
+   ],
+   "box_from": "ocr",
+   "p_min": 0.63027,
+   "p_mean": 0.90377,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.911,
+   "ocr_text": "Trần Thị Nháp",
+   "box_sim": 0.7429,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.94692,
+   "decision": "accept",
+   "reasons": []
+  },
+  "subtotal": {
+   "text": "8.675.000",
+   "value": 8675000,
+   "model_box": [
+    66.7,
+    591.5,
+    157.9,
+    616.3
+   ],
+   "box": [
+    70,
+    599,
+    162,
+    613
+   ],
+   "box_from": "ocr",
+   "p_min": 0.9999,
+   "p_mean": 0.99999,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.969,
+   "ocr_text": "8.675.000",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99984,
+   "decision": "accept",
+   "reasons": []
+  },
+  "vat_amount": {
+   "text": "694.000",
+   "value": 694000,
+   "model_box": [
+    884.0,
+    591.5,
+    964.7,
+    616.3
+   ],
+   "box": [
+    891,
+    599,
+    965,
+    613
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.964,
+   "ocr_text": "694.000",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99984,
+   "decision": "accept",
+   "reasons": []
+  },
+  "total": {
+   "text": "9.369.000",
+   "value": 9369000,
+   "model_box": [
+    1294.5,
+    591.5,
+    1403.2,
+    616.3
+   ],
+   "box": [
+    1301,
+    602,
+    1404,
+    619
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.968,
+   "ocr_text": "9.369.000",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [
+    "words"
+   ],
+   "score": 0.0,
+   "decision": "review",
+   "reasons": [
+    "words"
+   ]
+  }
+ }
+}

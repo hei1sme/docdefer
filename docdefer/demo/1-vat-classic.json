@@ -1,0 +1,253 @@
+{
+ "source": "vat_classic-1-07",
+ "size": [
+  1240,
+  1754
+ ],
+ "fields": {
+  "seller_name": {
+   "text": "Công ty TNHH MTV Ốc Đọc Sách",
+   "value": "công ty tnhh mtv ốc đọc sách",
+   "model_box": [
+    171.1,
+    173.6,
+    570.4,
+    196.4
+   ],
+   "box": [
+    225,
+    171,
+    576,
+    195
+   ],
+   "box_from": "ocr",
+   "p_min": 0.91649,
+   "p_mean": 0.98461,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.922,
+   "ocr_text": "Công ty TNHH MTV Ốc Đọc Sách",
+   "box_sim": 0.918,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.97426,
+   "decision": "accept",
+   "reasons": []
+  },
+  "seller_tax_id": {
+   "text": "0297292385",
+   "value": "0297292385",
+   "model_box": [
+    111.6,
+    200.0,
+    244.3,
+    222.8
+   ],
+   "box": [
+    114,
+    204,
+    244,
+    218
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.965,
+   "ocr_text": "0297292385",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9992,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_no": {
+   "text": "00000291",
+   "value": "00000291",
+   "model_box": [
+    1062.7,
+    87.7,
+    1181.7,
+    110.5
+   ],
+   "box": [
+    1079,
+    90,
+    1182,
+    104
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.97,
+   "ocr_text": "00000291",
+   "box_sim": 0.9412,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99918,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_date": {
+   "text": "Ngày 06 tháng 11 năm 2026",
+   "value": "2026-11-06",
+   "model_box": [
+    300.1,
+    121.0,
+    601.4,
+    143.8
+   ],
+   "box": [
+    360,
+    126,
+    599,
+    146
+   ],
+   "box_from": "ocr",
+   "p_min": 0.91347,
+   "p_mean": 0.99398,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.959,
+   "ocr_text": "06 tháng 11 năm 2026",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99284,
+   "decision": "accept",
+   "reasons": []
+  },
+  "buyer_name": {
+   "text": "Công ty TNHH MTV Nhóm Đọc Sách",
+   "value": "công ty tnhh mtv nhóm đọc sách",
+   "model_box": [
+    74.4,
+    303.4,
+    527.0,
+    326.2
+   ],
+   "box": [
+    150,
+    306,
+    532,
+    326
+   ],
+   "box_from": "ocr",
+   "p_min": 0.6797,
+   "p_mean": 0.96809,
+   "ocr_sim": 0.9667,
+   "ocr_conf": 0.926,
+   "ocr_text": "Công ty TNHH MTV Nhím Đọc Sách",
+   "box_sim": 0.8286,
+   "rule": -1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.13236,
+   "decision": "review",
+   "reasons": [
+    "ocr_differs",
+    "rule_differs",
+    "model_unsure"
+   ]
+  },
+  "subtotal": {
+   "text": "3 767 700",
+   "value": 3767700,
+   "model_box": [
+    865.5,
+    766.5,
+    1181.7,
+    789.3
+   ],
+   "box": [
+    1079,
+    771,
+    1183,
+    785
+   ],
+   "box_from": "ocr",
+   "p_min": 0.98265,
+   "p_mean": 0.99806,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.962,
+   "ocr_text": "3 767 700",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99916,
+   "decision": "accept",
+   "reasons": []
+  },
+  "vat_amount": {
+   "text": "301 416",
+   "value": 301416,
+   "model_box": [
+    868.0,
+    824.4,
+    1181.7,
+    847.2
+   ],
+   "box": [
+    1099,
+    826,
+    1183,
+    840
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.966,
+   "ocr_text": "301 416",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99984,
+   "decision": "accept",
+   "reasons": []
+  },
+  "total": {
+   "text": "4 069 116",
+   "value": 4069116,
+   "model_box": [
+    865.5,
+    850.7,
+    1181.7,
+    877.0
+   ],
+   "box": [
+    1066,
+    855,
+    1183,
+    870
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.966,
+   "ocr_text": "4 069 116",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 1,
+   "blocks": [],
+   "score": 0.99984,
+   "decision": "accept",
+   "reasons": []
+  }
+ }
+}

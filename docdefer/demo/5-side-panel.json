@@ -1,0 +1,249 @@
+{
+ "source": "side_panel-2-05",
+ "size": [
+  1240,
+  1754
+ ],
+ "fields": {
+  "seller_name": {
+   "text": "Công ty CP Sản xuất Bướm Ngủ Trưa",
+   "value": "công ty cp sản xuất bướm ngủ trưa",
+   "model_box": [
+    54.6,
+    66.7,
+    471.2,
+    94.7
+   ],
+   "box": [
+    57,
+    72,
+    471,
+    96
+   ],
+   "box_from": "ocr",
+   "p_min": 0.48191,
+   "p_mean": 0.93192,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.92,
+   "ocr_text": "Công ty CP Sản xuất Bướm Ngủ Trưa",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.95153,
+   "decision": "accept",
+   "reasons": []
+  },
+  "seller_tax_id": {
+   "text": "0207667132",
+   "value": "0207667132",
+   "model_box": [
+    54.6,
+    112.3,
+    198.4,
+    135.1
+   ],
+   "box": [
+    105,
+    116,
+    199,
+    129
+   ],
+   "box_from": "ocr",
+   "p_min": 0.9976,
+   "p_mean": 0.99976,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.965,
+   "ocr_text": "0207667132",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99824,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_no": {
+   "text": "099387",
+   "value": "099387",
+   "model_box": [
+    905.2,
+    166.6,
+    967.2,
+    191.2
+   ],
+   "box": [
+    911,
+    176,
+    967,
+    189
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.967,
+   "ocr_text": "099387",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.9992,
+   "decision": "accept",
+   "reasons": []
+  },
+  "invoice_date": {
+   "text": "18-09-2026",
+   "value": "2026-09-18",
+   "model_box": [
+    905.2,
+    235.0,
+    995.7,
+    259.6
+   ],
+   "box": [
+    912,
+    246,
+    999,
+    259
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.964,
+   "ocr_text": "18-09-2026",
+   "box_sim": 1.0,
+   "rule": 0,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99456,
+   "decision": "accept",
+   "reasons": []
+  },
+  "buyer_name": {
+   "text": "Văn phòng Sóc Tập Yoga",
+   "value": "văn phòng sóc tập yoga",
+   "model_box": [
+    54.6,
+    192.9,
+    393.1,
+    215.7
+   ],
+   "box": [
+    194,
+    198,
+    398,
+    215
+   ],
+   "box_from": "ocr",
+   "p_min": 0.91962,
+   "p_mean": 0.98435,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.967,
+   "ocr_text": "Văn phòng Sóc Tập Yoga",
+   "box_sim": 0.7333,
+   "rule": 1,
+   "adds": 0,
+   "words": 0,
+   "blocks": [],
+   "score": 0.97291,
+   "decision": "accept",
+   "reasons": []
+  },
+  "subtotal": {
+   "text": "12,557,500",
+   "value": 12557500,
+   "model_box": [
+    746.5,
+    456.0,
+    835.8,
+    480.6
+   ],
+   "box": [
+    751,
+    463,
+    835,
+    479
+   ],
+   "box_from": "ocr",
+   "p_min": 0.9973,
+   "p_mean": 0.99973,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.963,
+   "ocr_text": "12,557,500",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99962,
+   "decision": "accept",
+   "reasons": []
+  },
+  "vat_amount": {
+   "text": "1,255,750",
+   "value": 1255750,
+   "model_box": [
+    746.5,
+    485.9,
+    835.8,
+    510.4
+   ],
+   "box": [
+    760,
+    491,
+    835,
+    507
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.894,
+   "ocr_text": "1,255,750",
+   "box_sim": 1.0,
+   "rule": 1,
+   "adds": 1,
+   "words": 0,
+   "blocks": [],
+   "score": 0.99984,
+   "decision": "accept",
+   "reasons": []
+  },
+  "total": {
+   "text": "13,813,250",
+   "value": 13813250,
+   "model_box": [
+    905.2,
+    403.4,
+    1023.0,
+    438.5
+   ],
+   "box": [
+    912,
+    421,
+    1025,
+    442
+   ],
+   "box_from": "ocr",
+   "p_min": 1.0,
+   "p_mean": 1.0,
+   "ocr_sim": 1.0,
+   "ocr_conf": 0.948,
+   "ocr_text": "13,813,250",
+   "box_sim": 1.0,
+   "rule": 0,
+   "adds": 1,
+   "words": 1,
+   "blocks": [],
+   "score": 0.99888,
+   "decision": "accept",
+   "reasons": []
+  }
+ }
+}

@@ -18,7 +18,8 @@ from split import FAMILIES, PART_OF
 ROOT = Path(__file__).resolve().parents[1]
 QUALITY = [("clean", 0.4), ("blur", 0.125), ("tilt", 0.125), ("shadow", 0.125), ("contrast", 0.125), ("mix", 0.1)]
 JS = """() => { const o = {}; for (const e of document.querySelectorAll('[data-f]')) {
-  const b = e.getBoundingClientRect(); (o[e.dataset.f] ??= []).push([b.left, b.top, b.right, b.bottom]); } return o; }"""
+  const b = e.getBoundingClientRect(); (o[e.dataset.f] ??= []).push([b.left, b.top, b.right, b.bottom]); }
+  return o; }"""
 
 
 def degrade(img: Image.Image, boxes: dict, quality: str, r: random.Random):
@@ -82,10 +83,19 @@ def main():
                     img, boxes = degrade(img, tab.evaluate(JS), q, r)
                     path = a.out / f"{pid}.jpg"
                     img.save(path, quality=60 if q == "mix" else 90)
-                    rows.append({"id": pid, "family": fam, "template": f"{fam}-{k}", "part": PART_OF[fam],
-                                 "quality": q, "size": list(img.size),
-                                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), **truth(d),
-                                 "boxes": {f: [[round(x, 1) for x in b] for b in bs] for f, bs in boxes.items()}})  # fmt: skip
+                    rows.append(
+                        {
+                            "id": pid,
+                            "family": fam,
+                            "template": f"{fam}-{k}",
+                            "part": PART_OF[fam],
+                            "quality": q,
+                            "size": list(img.size),
+                            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                            **truth(d),
+                            "boxes": {f: [[round(x, 1) for x in b] for b in bs] for f, bs in boxes.items()},
+                        }
+                    )
             out = ROOT / "data" / f"{fam}.jsonl"
             out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), "utf-8")
             print(fam, len(rows), flush=True)

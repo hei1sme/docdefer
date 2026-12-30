@@ -28,6 +28,5 @@ def extract(image: Image.Image, url: str, policy: dict | None = None, tessdata: 
     return {
         "size": list(image.size),
         "fields": fields,
-        "seconds": {"ocr": round(t1 - t0, 2), "model": round(t2 - t1, 2),
-                    "rest": round(time.perf_counter() - t2, 2)},
-    }  # fmt: skip
+        "seconds": {"ocr": round(t1 - t0, 2), "model": round(t2 - t1, 2), "rest": round(time.perf_counter() - t2, 2)},
+    }

@@ -93,8 +93,14 @@ def create_app(store: Store, reader=None) -> FastAPI:
     @app.get("/api/pages/{pid}")
     def one(pid: str):
         p = page(pid)
-        return {"id": pid, "size": p["size"], "fields": p["fields"], "seconds": p.get("seconds"),
-                "saved": p["saved"], "reviews": store.reviews().get(pid, {})}  # fmt: skip
+        return {
+            "id": pid,
+            "size": p["size"],
+            "fields": p["fields"],
+            "seconds": p.get("seconds"),
+            "saved": p["saved"],
+            "reviews": store.reviews().get(pid, {}),
+        }
 
     @app.get("/api/pages/{pid}/image")
     def image(pid: str):
@@ -110,9 +116,18 @@ def create_app(store: Store, reader=None) -> FastAPI:
         value = normalize(r.field, text)
         if r.action != "absent" and value is None:
             raise HTTPException(422, "not a legal value for this field")
-        row = {"time": datetime.now(UTC).isoformat(timespec="seconds"), "page": pid, "field": r.field,
-               "action": r.action, "model_text": e["text"], "final_text": text, "final_value": value,
-               "decision": e["decision"], "reasons": e["reasons"], "score": e.get("score")}  # fmt: skip
+        row = {
+            "time": datetime.now(UTC).isoformat(timespec="seconds"),
+            "page": pid,
+            "field": r.field,
+            "action": r.action,
+            "model_text": e["text"],
+            "final_text": text,
+            "final_value": value,
+            "decision": e["decision"],
+            "reasons": e["reasons"],
+            "score": e.get("score"),
+        }
         store.write(row)
         return row
 

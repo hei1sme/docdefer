@@ -9,7 +9,14 @@ from docdefer.web import Store, create_app
 
 
 def result(name="Mèo"):
-    e = {"text": name, "value": name, "box": [1, 1, 20, 9], "decision": "review", "reasons": ["ocr_differs"], "score": 0.4}
+    e = {
+        "text": name,
+        "value": name,
+        "box": [1, 1, 20, 9],
+        "decision": "review",
+        "reasons": ["ocr_differs"],
+        "score": 0.4,
+    }
     ok = e | {"decision": "accept", "reasons": []}
     return {"size": [100, 60], "fields": {f: e if f in ("buyer_name", "total") else ok for f in FIELDS}}
 
@@ -29,7 +36,9 @@ def test_review_is_logged_and_survives_a_restart(store, tmp_path):
     assert "docdefer" in c.get("/").text and c.get("/api/pages/one/image").status_code == 200
     r = c.post("/api/pages/one/review", json={"field": "total", "action": "correct", "value": "1.000 đ"})
     assert r.json()["final_value"] == 1000 and r.json()["model_text"] == "Mèo"
-    assert c.post("/api/pages/one/review", json={"field": "total", "action": "correct", "value": "x"}).status_code == 422
+    assert (
+        c.post("/api/pages/one/review", json={"field": "total", "action": "correct", "value": "x"}).status_code == 422
+    )
     assert c.post("/api/pages/one/review", json={"field": "no", "action": "absent"}).status_code == 422
     assert c.post("/api/pages/one/review", json={"field": "buyer_name", "action": "absent"}).status_code == 200
     again = TestClient(create_app(Store(tmp_path / "out", tmp_path / "saved")))

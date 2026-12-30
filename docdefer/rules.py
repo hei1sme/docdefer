@@ -36,8 +36,12 @@ def lines_of(words):
 
 
 def box_of(words):
-    return (min(w.box[0] for w in words), min(w.box[1] for w in words),
-            max(w.box[2] for w in words), max(w.box[3] for w in words))  # fmt: skip
+    return (
+        min(w.box[0] for w in words),
+        min(w.box[1] for w in words),
+        max(w.box[2] for w in words),
+        max(w.box[3] for w in words),
+    )
 
 
 def _height(w):
@@ -47,8 +51,9 @@ def _height(w):
 def right_of(words, last, gap):
     """Words on the same visual row, to the right of `last`, until a wide gap."""
     h, mid = _height(last), (last.flat[1] + last.flat[3]) / 2
-    row = [w for w in words if w.flat[0] >= last.flat[2] - 2
-           and abs((w.flat[1] + w.flat[3]) / 2 - mid) < 0.7 * max(h, 16)]  # fmt: skip
+    row = [
+        w for w in words if w.flat[0] >= last.flat[2] - 2 and abs((w.flat[1] + w.flat[3]) / 2 - mid) < 0.7 * max(h, 16)
+    ]
     row.sort(key=lambda w: w.flat[0])
     out, x, gloss = [], last.flat[2], bool(row) and row[0].text.startswith("(")
     for w in row:
@@ -103,8 +108,13 @@ def label_hits(words, field):
             last = line[i]
             value = _legal_prefix(field, right_of(words, last, 60 if field in MONEY else 8))
             if not value:
-                below = [w for w in words if last.flat[3] - 4 <= w.flat[1] <= last.flat[3] + 2.2 * _height(last)
-                         and w.flat[2] > line[0].flat[0] and w.flat[0] < last.flat[2] + 6 * _height(last)]  # fmt: skip
+                below = [
+                    w
+                    for w in words
+                    if last.flat[3] - 4 <= w.flat[1] <= last.flat[3] + 2.2 * _height(last)
+                    and w.flat[2] > line[0].flat[0]
+                    and w.flat[0] < last.flat[2] + 6 * _height(last)
+                ]
                 value = _legal_prefix(field, sorted(below, key=lambda w: w.flat[0]))
             if value:
                 hits.append((last, value))
@@ -128,6 +138,10 @@ def extract(words) -> dict:
             continue
         value = hits[0][1]
         text = " ".join(w.text for w in value).strip(" :.,;|")
-        out[f] = {"text": text, "value": normalize(f, text), "box": box_of(value),
-                  "conf": min(w.conf for w in value) / 100}  # fmt: skip
+        out[f] = {
+            "text": text,
+            "value": normalize(f, text),
+            "box": box_of(value),
+            "conf": min(w.conf for w in value) / 100,
+        }
     return out

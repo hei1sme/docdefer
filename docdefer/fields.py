@@ -3,15 +3,19 @@
 import re
 import unicodedata
 
-FIELDS = ["seller_name", "seller_tax_id", "invoice_no", "invoice_date", "buyer_name", "subtotal",
-          "vat_amount", "total"]  # fmt: skip
+FIELDS = ["seller_name", "seller_tax_id", "invoice_no", "invoice_date", "buyer_name", "subtotal", "vat_amount", "total"]
 MONEY = ("subtotal", "vat_amount", "total")
 NAMES = ("seller_name", "buyer_name")
 LABEL_VI = {
-    "seller_name": "Tên người bán", "seller_tax_id": "Mã số thuế người bán", "invoice_no": "Số hóa đơn",
-    "invoice_date": "Ngày hóa đơn", "buyer_name": "Tên người mua", "subtotal": "Tiền trước thuế",
-    "vat_amount": "Tiền thuế GTGT", "total": "Tổng thanh toán",
-}  # fmt: skip
+    "seller_name": "Tên người bán",
+    "seller_tax_id": "Mã số thuế người bán",
+    "invoice_no": "Số hóa đơn",
+    "invoice_date": "Ngày hóa đơn",
+    "buyer_name": "Tên người mua",
+    "subtotal": "Tiền trước thuế",
+    "vat_amount": "Tiền thuế GTGT",
+    "total": "Tổng thanh toán",
+}
 
 _DATE = [
     re.compile(r"(\d{1,2})\s*tháng\s*(\d{1,2})\s*năm\s*(\d{4})", re.I),

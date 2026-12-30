@@ -14,14 +14,22 @@ from docdefer.vnum import to_words
 @pytest.mark.parametrize(
     "field,text,want",
     [
-        ("total", "1.234.567 đ", 1234567), ("total", "1,234,567 VND", 1234567), ("total", "71 251 950", 71251950),
-        ("total", "8%", None), ("total", "12a", None), ("invoice_date", "05 tháng 03 năm 2026", "2026-03-05"),
-        ("invoice_date", "5/3/2026", "2026-03-05"), ("invoice_date", "35/03/2026", None),
-        ("seller_tax_id", "0312 345 678", "0312345678"), ("seller_tax_id", "031234567", None),
-        ("invoice_no", "0001234", "0001234"), ("invoice_no", "abc", None),
-        ("seller_name", " CÔNG TY  Mèo Ngủ. ", "công ty mèo ngủ"), ("buyer_name", None, None),
+        ("total", "1.234.567 đ", 1234567),
+        ("total", "1,234,567 VND", 1234567),
+        ("total", "71 251 950", 71251950),
+        ("total", "8%", None),
+        ("total", "12a", None),
+        ("invoice_date", "05 tháng 03 năm 2026", "2026-03-05"),
+        ("invoice_date", "5/3/2026", "2026-03-05"),
+        ("invoice_date", "35/03/2026", None),
+        ("seller_tax_id", "0312 345 678", "0312345678"),
+        ("seller_tax_id", "031234567", None),
+        ("invoice_no", "0001234", "0001234"),
+        ("invoice_no", "abc", None),
+        ("seller_name", " CÔNG TY  Mèo Ngủ. ", "công ty mèo ngủ"),
+        ("buyer_name", None, None),
     ],
-)  # fmt: skip
+)
 def test_normalize(field, text, want):
     assert normalize(field, text) == want
 
@@ -47,18 +55,33 @@ def line(texts, y, line_no, x=50):
 
 
 def words_of(total="1.100.000", spelled="Một triệu một trăm nghìn đồng", second=None):
-    rows = ["Người bán: Công ty TNHH Mèo Ngủ Trưa", "Mã số thuế: 0312345678", "Số hóa đơn: 0001234",
-            "Ngày: 05/03/2026", "Khách hàng: Trần Thị Ví Dụ", "Cộng tiền hàng: 1.000.000",
-            "Thuế GTGT: 100.000", f"Tổng thanh toán: {total}", f"Bằng chữ: {spelled}"]  # fmt: skip
+    rows = [
+        "Người bán: Công ty TNHH Mèo Ngủ Trưa",
+        "Mã số thuế: 0312345678",
+        "Số hóa đơn: 0001234",
+        "Ngày: 05/03/2026",
+        "Khách hàng: Trần Thị Ví Dụ",
+        "Cộng tiền hàng: 1.000.000",
+        "Thuế GTGT: 100.000",
+        f"Tổng thanh toán: {total}",
+        f"Bằng chữ: {spelled}",
+    ]
     if second:
         rows.append(f"Hóa đơn số {second}")
     return [w for i, r in enumerate(rows) for w in line(r, 40 + 40 * i, i)]
 
 
 def model_of(**change):
-    v = {"seller_name": "Công ty TNHH Mèo Ngủ Trưa", "seller_tax_id": "0312345678", "invoice_no": "0001234",
-         "invoice_date": "05/03/2026", "buyer_name": "Trần Thị Ví Dụ", "subtotal": "1.000.000",
-         "vat_amount": "100.000", "total": "1.100.000"} | change  # fmt: skip
+    v = {
+        "seller_name": "Công ty TNHH Mèo Ngủ Trưa",
+        "seller_tax_id": "0312345678",
+        "invoice_no": "0001234",
+        "invoice_date": "05/03/2026",
+        "buyer_name": "Trần Thị Ví Dụ",
+        "subtotal": "1.000.000",
+        "vat_amount": "100.000",
+        "total": "1.100.000",
+    } | change
     return {f: v[f] and {"text": v[f], "box": (50, 50, 300, 70), "p_min": 0.99995, "p_mean": 0.99995} for f in FIELDS}
 
 

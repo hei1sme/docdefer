@@ -6,8 +6,20 @@ from difflib import SequenceMatcher
 from . import rules
 from .fields import FIELDS, MONEY, NAMES, normalize
 
-_NUM = {"khong": 0, "mot": 1, "hai": 2, "ba": 3, "bon": 4, "tu": 4, "nam": 5, "lam": 5, "sau": 6,
-        "bay": 7, "tam": 8, "chin": 9}  # fmt: skip
+_NUM = {
+    "khong": 0,
+    "mot": 1,
+    "hai": 2,
+    "ba": 3,
+    "bon": 4,
+    "tu": 4,
+    "nam": 5,
+    "lam": 5,
+    "sau": 6,
+    "bay": 7,
+    "tam": 8,
+    "chin": 9,
+}
 _SCALE = {"nghin": 10**3, "ngan": 10**3, "trieu": 10**6, "ty": 10**9, "ti": 10**9}
 _VOCAB = [*_NUM, *_SCALE, "tram", "muoi", "le", "linh"]
 
@@ -103,8 +115,12 @@ def find(words, field, text, near_box):
 def at_box(words, field, text, box):
     """How much the OCR text inside the model's own box looks like the value."""
     pad = max(6, 0.3 * (box[3] - box[1]))
-    inside = [w for w in words if box[0] - pad <= (w.box[0] + w.box[2]) / 2 <= box[2] + pad
-              and box[1] - pad <= (w.box[1] + w.box[3]) / 2 <= box[3] + pad]  # fmt: skip
+    inside = [
+        w
+        for w in words
+        if box[0] - pad <= (w.box[0] + w.box[2]) / 2 <= box[2] + pad
+        and box[1] - pad <= (w.box[1] + w.box[3]) / 2 <= box[3] + pad
+    ]
     want, have = _key(field, text), _key(field, " ".join(w.text for w in inside))
     return SequenceMatcher(None, want, have, autojunk=False).ratio() if want and have else 0.0
 
@@ -116,8 +132,10 @@ def collect(model: dict, words) -> dict:
     sub, vat, tot = (val[f] for f in MONEY)
     adds = None if None in (sub, vat, tot) else abs(sub + vat - tot) <= 1
     spelled = amount_in_words(words)
-    numbers = {normalize("invoice_no", " ".join(w.text for w in h[1]).strip(" :.,;|"))
-               for h in rules.label_hits(words, "invoice_no")}  # fmt: skip
+    numbers = {
+        normalize("invoice_no", " ".join(w.text for w in h[1]).strip(" :.,;|"))
+        for h in rules.label_hits(words, "invoice_no")
+    }
     out = {}
     for f in FIELDS:
         if model[f] is None:
@@ -136,12 +154,19 @@ def collect(model: dict, words) -> dict:
         if f == "invoice_no" and len(numbers - {None}) > 1:
             blocks.append("twice")
         out[f] = {
-            "text": g["text"], "value": val[f], "model_box": g["box"],
-            "box": tuple(box) if sim >= 0.8 else g["box"], "box_from": "ocr" if sim >= 0.8 else "model",
-            "p_min": g["p_min"], "p_mean": g["p_mean"], "ocr_sim": round(sim, 4), "ocr_conf": round(conf, 3),
+            "text": g["text"],
+            "value": val[f],
+            "model_box": g["box"],
+            "box": tuple(box) if sim >= 0.8 else g["box"],
+            "box_from": "ocr" if sim >= 0.8 else "model",
+            "p_min": g["p_min"],
+            "p_mean": g["p_mean"],
+            "ocr_sim": round(sim, 4),
+            "ocr_conf": round(conf, 3),
             "box_sim": round(at_box(words, f, g["text"], g["box"]), 4),
             "rule": 0 if r is None else (1 if r == val[f] else -1),
-            "adds": int(f in MONEY and adds is True), "words": int(f == "total" and spelled == tot),
+            "adds": int(f in MONEY and adds is True),
+            "words": int(f == "total" and spelled == tot),
             "blocks": blocks,
-        }  # fmt: skip
+        }
     return out

@@ -10,8 +10,11 @@ import pyarrow.parquet as pq
 from common import ROOT
 from PIL import Image, ImageOps
 
-KEYS = {"subtotal": ("sub_total", "subtotal_price"), "vat_amount": ("sub_total", "tax_price"),
-        "total": ("total", "total_price")}  # fmt: skip
+KEYS = {
+    "subtotal": ("sub_total", "subtotal_price"),
+    "vat_amount": ("sub_total", "tax_price"),
+    "total": ("total", "total_price"),
+}
 
 
 def get(d, k):

@@ -46,7 +46,13 @@ if __name__ == "__main__":
                     print(key, round(got["threshold"], 4), f"{got['accepted']}/{len(cal)}", got["errors"], "errors")
     (RES / f"calibration-{a.model}.json").write_text(json.dumps(out, indent=1), "utf-8")
     main = out["thresholds"]["docdefer|0.02|careful"]
-    pol = {"model": a.model, "target": 0.02, "threshold": main["threshold"], "weights": w,
-           "features": P.NAMES_X, "calibrated_on": sorted({r["family"] for r in cal})}  # fmt: skip
+    pol = {
+        "model": a.model,
+        "target": 0.02,
+        "threshold": main["threshold"],
+        "weights": w,
+        "features": P.NAMES_X,
+        "calibrated_on": sorted({r["family"] for r in cal}),
+    }
     (ROOT / "docdefer" / "policy.json").write_text(json.dumps(pol, indent=1) + "\n", "utf-8")
     print("weights", dict(zip(["intercept", *P.NAMES_X], np.round(w, 2), strict=True)))

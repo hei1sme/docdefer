@@ -32,8 +32,14 @@ def interval(acc, bad, groups, seed=1):
 def summary(R, acc, bad, deep=False):
     acc, bad = np.asarray(acc, bool), np.asarray(bad, bool)
     n, e = int(acc.sum()), int((acc & bad).sum())
-    out = {"fields": len(R), "accepted": n, "errors": e, "error": rate(e, n), "coverage": rate(n, len(R)),
-           "review": rate(len(R) - n, len(R))}  # fmt: skip
+    out = {
+        "fields": len(R),
+        "accepted": n,
+        "errors": e,
+        "error": rate(e, n),
+        "coverage": rate(n, len(R)),
+        "review": rate(len(R) - n, len(R)),
+    }
     if deep:
         out["error_ci"], out["coverage_ci"] = interval(acc, bad, [r["template"] for r in R])
         for key in ("family", "quality", "kind", "field"):
@@ -70,8 +76,12 @@ def evaluate(R, cal):
     main = cal["thresholds"]["docdefer|0.02|careful"]["threshold"]
     s = np.array(scores(R, "docdefer", w))
     taken = [r for r, v in zip(R, s, strict=True) if main is not None and v >= main]
-    out["region"] = {"final box": regions(R, "region"), "model box": regions(R, "model_region"),
-                     "rules box": regions(R, "rules_region"), "accepted, final box": regions(taken, "region")}  # fmt: skip
+    out["region"] = {
+        "final box": regions(R, "region"),
+        "model box": regions(R, "model_region"),
+        "rules box": regions(R, "rules_region"),
+        "accepted, final box": regions(taken, "region"),
+    }
     blocks = defaultdict(lambda: [0, 0])
     for r in R:
         for b in r["evidence"]["blocks"]:
@@ -81,7 +91,9 @@ def evaluate(R, cal):
     bad = np.array(wrong(R, "docdefer"))
     out["accepted_errors"] = [
         {k: r[k] for k in ("id", "field", "kind", "quality", "want")} | {"text": r["evidence"]["text"]}
-        for r, v, b in zip(R, s, bad, strict=True) if main is not None and v >= main and b]  # fmt: skip
+        for r, v, b in zip(R, s, bad, strict=True)
+        if main is not None and v >= main and b
+    ]
     sure = [r for r in R if r["evidence"]["text"] and r["evidence"]["p_min"] >= 0.99]
     out["sure_but_wrong"] = {"fields": len(sure), "wrong": sum(not r["model_right"] for r in sure)}
     curve = []
@@ -93,8 +105,13 @@ def evaluate(R, cal):
         last = np.r_[s[o][1:] != s[o][:-1], True]  # only where a threshold can cut
         ix = np.flatnonzero(last)
         ix = ix[:: max(1, len(ix) // 250)]
-        curve.append({"method": m, "coverage": [round((i + 1) / len(R), 4) for i in ix.tolist()],
-                      "error": [round(float(e[i]), 5) for i in ix]})  # fmt: skip
+        curve.append(
+            {
+                "method": m,
+                "coverage": [round((i + 1) / len(R), 4) for i in ix.tolist()],
+                "error": [round(float(e[i]), 5) for i in ix],
+            }
+        )
     out["curve"] = curve
     return out
 

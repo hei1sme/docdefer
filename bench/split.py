@@ -3,9 +3,19 @@
 import random
 
 FAMILIES = [
-    "vat_classic", "letterhead", "receipt", "bilingual_grid", "side_panel", "utility",
-    "hotel", "restaurant", "landscape", "freelance", "pharmacy", "transport",
-]  # fmt: skip
+    "vat_classic",
+    "letterhead",
+    "receipt",
+    "bilingual_grid",
+    "side_panel",
+    "utility",
+    "hotel",
+    "restaurant",
+    "landscape",
+    "freelance",
+    "pharmacy",
+    "transport",
+]
 SEED = 20261230
 
 

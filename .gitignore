@@ -9,3 +9,4 @@ reviews/
 *.log
 dist/
 build/
+notes/

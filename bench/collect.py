@@ -41,16 +41,25 @@ def one(job):
         want = normalize(f, t["values"][f])
         bad = f in t["conflict_fields"]
         r, e = ruled[f], ev[f]
-        out.append({
-            "id": t["id"], "family": t["family"], "template": t["template"], "quality": t["quality"],
-            "kind": t["conflict"] or t["kind"], "field": f, "want": want, "conflict": bad,
-            "evidence": e, "model_right": not bad and e["value"] == want,
-            "region": region(e["box"], t["boxes"].get(f)),
-            "model_region": region(e.get("model_box"), t["boxes"].get(f)),
-            "rules": r and {"value": r["value"], "conf": round(r["conf"], 3)},
-            "rules_right": not bad and (r and r["value"]) == want,
-            "rules_region": region(r and r["box"], t["boxes"].get(f)),
-        })  # fmt: skip
+        out.append(
+            {
+                "id": t["id"],
+                "family": t["family"],
+                "template": t["template"],
+                "quality": t["quality"],
+                "kind": t["conflict"] or t["kind"],
+                "field": f,
+                "want": want,
+                "conflict": bad,
+                "evidence": e,
+                "model_right": not bad and e["value"] == want,
+                "region": region(e["box"], t["boxes"].get(f)),
+                "model_region": region(e.get("model_box"), t["boxes"].get(f)),
+                "rules": r and {"value": r["value"], "conf": round(r["conf"], 3)},
+                "rules_right": not bad and (r and r["value"]) == want,
+                "rules_region": region(r and r["box"], t["boxes"].get(f)),
+            }
+        )
     return out
 
 

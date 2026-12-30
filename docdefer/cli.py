@@ -11,14 +11,22 @@ from .fields import FIELDS
 
 HF = "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/"
 DOWNLOADS = [  # name, address, sha256
-    ("Qwen3VL-4B-Instruct-Q4_K_M.gguf", HF + "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
-     "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a"),
-    ("mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf", HF + "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
-     "30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d"),
-    ("tessdata/vie.traineddata",
-     "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/vie.traineddata",
-     "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45"),
-]  # fmt: skip
+    (
+        "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+        HF + "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+        "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
+    ),
+    (
+        "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+        HF + "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+        "30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d",
+    ),
+    (
+        "tessdata/vie.traineddata",
+        "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/vie.traineddata",
+        "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45",
+    ),
+]
 
 
 def sha(path: Path) -> str:
@@ -46,9 +54,11 @@ def setup(folder: Path) -> int:
             print(f"The file {name} does not have the expected hash, so it was not kept.", file=sys.stderr)
             return 1
         part.replace(path)
-    print("\nThe llama.cpp server is not downloaded for you. Get a build for your system from\n"
-          "https://github.com/ggml-org/llama.cpp/releases (tested: b13815) and unpack it into\n"
-          f"{folder / 'llama'}, or set DOCDEFER_LLAMA_SERVER to its llama-server file.")  # fmt: skip
+    print(
+        "\nThe llama.cpp server is not downloaded for you. Get a build for your system from\n"
+        "https://github.com/ggml-org/llama.cpp/releases (tested: b13815) and unpack it into\n"
+        f"{folder / 'llama'}, or set DOCDEFER_LLAMA_SERVER to its llama-server file."
+    )
     return 0
 
 
@@ -63,7 +73,7 @@ def show(name: str, result: dict):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="docdefer", description="Read Vietnamese invoices; pass doubtful fields to a person.")
+    ap = argparse.ArgumentParser(prog="docdefer", description="Read Vietnamese invoices, pass doubt to a person.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("demo", help="open the review page with saved results; no GPU and no model needed")
     s = sub.add_parser("serve", help="open the review page and read new images")

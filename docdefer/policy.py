@@ -8,16 +8,24 @@ import numpy as np
 
 from .fields import FIELDS, NAMES
 
-NAMES_X = ["p_min", "p_mean", "ocr_exact", "ocr_sim", "box_sim", "rule_agrees", "rule_differs",
-           "adds_up", "is_name"]  # fmt: skip
+NAMES_X = ["p_min", "p_mean", "ocr_exact", "ocr_sim", "box_sim", "rule_agrees", "rule_differs", "adds_up", "is_name"]
 
 
 def features(field: str, e: dict) -> list[float]:
     def sure(p):  # 0 when the model is unsure, 1 when it is at least 99.99% sure; log scale
         return math.log(max(1 - p, 1e-4)) / math.log(1e-4)
 
-    return [sure(e["p_min"]), sure(e["p_mean"]), float(e["ocr_sim"] == 1), e["ocr_sim"], e["box_sim"],
-            float(e["rule"] == 1), float(e["rule"] == -1), float(e["adds"]), float(field in NAMES)]  # fmt: skip
+    return [
+        sure(e["p_min"]),
+        sure(e["p_mean"]),
+        float(e["ocr_sim"] == 1),
+        e["ocr_sim"],
+        e["box_sim"],
+        float(e["rule"] == 1),
+        float(e["rule"] == -1),
+        float(e["adds"]),
+        float(field in NAMES),
+    ]
 
 
 def fit(x, y, l2: float = 1.0, steps: int = 50):
@@ -55,8 +63,25 @@ def _beta_upper(k: int, n: int, conf: float) -> float:
     return hi
 
 
-T90 = {1: 3.078, 2: 1.886, 3: 1.638, 4: 1.533, 5: 1.476, 6: 1.440, 7: 1.415, 8: 1.397, 9: 1.383,
-       10: 1.372, 11: 1.363, 12: 1.356, 13: 1.350, 14: 1.345, 15: 1.341, 20: 1.325, 30: 1.310}  # fmt: skip
+T90 = {
+    1: 3.078,
+    2: 1.886,
+    3: 1.638,
+    4: 1.533,
+    5: 1.476,
+    6: 1.440,
+    7: 1.415,
+    8: 1.397,
+    9: 1.383,
+    10: 1.372,
+    11: 1.363,
+    12: 1.356,
+    13: 1.350,
+    14: 1.345,
+    15: 1.341,
+    20: 1.325,
+    30: 1.310,
+}
 
 
 def choose(scores, wrong, groups, target: float, careful: bool = True) -> dict:
@@ -82,8 +107,16 @@ def choose(scores, wrong, groups, target: float, careful: bool = True) -> dict:
         upper = float(loss.mean() + tq * loss.std(ddof=1) / math.sqrt(m))
         bound = _beta_upper(e, n, 0.90)
         ok = (bound <= target and upper <= 0) if careful else e / n <= target
-        trail.append({"threshold": t, "accepted": n, "errors": e, "upper": round(bound, 5),
-                      "template_upper": round(upper, 4), "ok": bool(ok)})  # fmt: skip
+        trail.append(
+            {
+                "threshold": t,
+                "accepted": n,
+                "errors": e,
+                "upper": round(bound, 5),
+                "template_upper": round(upper, 4),
+                "ok": bool(ok),
+            }
+        )
         if ok:
             good = {"threshold": t, "accepted": n, "errors": e}
         elif careful:

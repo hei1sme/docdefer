@@ -1,0 +1,5765 @@
+{
+ "model": "4b-q4",
+ "part": "test",
+ "pages": 210,
+ "methods": {
+  "rules|all": {
+   "fields": 1680,
+   "accepted": 1282,
+   "errors": 227,
+   "error": 0.17707,
+   "coverage": 0.7631,
+   "review": 0.2369,
+   "error_ci": [
+    0.11265,
+    0.24547
+   ],
+   "coverage_ci": [
+    0.68452,
+    0.84048
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 309,
+     "errors": 111,
+     "error": 0.35922,
+     "coverage": 0.91964,
+     "review": 0.08036
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 215,
+     "errors": 45,
+     "error": 0.2093,
+     "coverage": 0.63988,
+     "review": 0.36012
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 177,
+     "errors": 3,
+     "error": 0.01695,
+     "coverage": 0.52679,
+     "review": 0.47321
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 303,
+     "errors": 46,
+     "error": 0.15182,
+     "coverage": 0.90179,
+     "review": 0.09821
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 278,
+     "errors": 22,
+     "error": 0.07914,
+     "coverage": 0.82738,
+     "review": 0.17262
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 45,
+     "errors": 27,
+     "error": 0.6,
+     "coverage": 0.26786,
+     "review": 0.73214
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 635,
+     "errors": 101,
+     "error": 0.15906,
+     "coverage": 0.84441,
+     "review": 0.15559
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 172,
+     "errors": 23,
+     "error": 0.13372,
+     "coverage": 0.76786,
+     "review": 0.23214
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 87,
+     "errors": 20,
+     "error": 0.22989,
+     "coverage": 0.77679,
+     "review": 0.22321
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 208,
+     "errors": 30,
+     "error": 0.14423,
+     "coverage": 0.78788,
+     "review": 0.21212
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 135,
+     "errors": 26,
+     "error": 0.19259,
+     "coverage": 0.84375,
+     "review": 0.15625
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 129,
+     "errors": 22,
+     "error": 0.17054,
+     "coverage": 0.73295,
+     "review": 0.26705
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 1016,
+     "errors": 159,
+     "error": 0.1565,
+     "coverage": 0.77439,
+     "review": 0.22561
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 45,
+     "errors": 21,
+     "error": 0.46667,
+     "coverage": 0.70312,
+     "review": 0.29688
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 45,
+     "errors": 12,
+     "error": 0.26667,
+     "coverage": 0.80357,
+     "review": 0.19643
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 47,
+     "errors": 13,
+     "error": 0.2766,
+     "coverage": 0.65278,
+     "review": 0.34722
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 153,
+     "errors": 22,
+     "error": 0.14379,
+     "coverage": 0.72857,
+     "review": 0.27143
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 157,
+     "errors": 2,
+     "error": 0.01274,
+     "coverage": 0.74762,
+     "review": 0.25238
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 165,
+     "errors": 14,
+     "error": 0.08485,
+     "coverage": 0.78571,
+     "review": 0.21429
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 160,
+     "errors": 68,
+     "error": 0.425,
+     "coverage": 0.7619,
+     "review": 0.2381
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 181,
+     "errors": 14,
+     "error": 0.07735,
+     "coverage": 0.8619,
+     "review": 0.1381
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 176,
+     "errors": 21,
+     "error": 0.11932,
+     "coverage": 0.8381,
+     "review": 0.1619
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 122,
+     "errors": 45,
+     "error": 0.36885,
+     "coverage": 0.58095,
+     "review": 0.41905
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 168,
+     "errors": 41,
+     "error": 0.24405,
+     "coverage": 0.8,
+     "review": 0.2
+    }
+   }
+  },
+  "rules|0.01|careful": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "rules|0.01|plain": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "rules|0.02|careful": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "rules|0.02|plain": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "rules|0.05|careful": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "rules|0.05|plain": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "model|all": {
+   "fields": 1680,
+   "accepted": 1668,
+   "errors": 396,
+   "error": 0.23741,
+   "coverage": 0.99286,
+   "review": 0.00714,
+   "error_ci": [
+    0.20766,
+    0.27147
+   ],
+   "coverage_ci": [
+    0.9875,
+    0.99702
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 335,
+     "errors": 60,
+     "error": 0.1791,
+     "coverage": 0.99702,
+     "review": 0.00298
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 335,
+     "errors": 87,
+     "error": 0.2597,
+     "coverage": 0.99702,
+     "review": 0.00298
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 335,
+     "errors": 78,
+     "error": 0.23284,
+     "coverage": 0.99702,
+     "review": 0.00298
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 334,
+     "errors": 99,
+     "error": 0.29641,
+     "coverage": 0.99405,
+     "review": 0.00595
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 329,
+     "errors": 72,
+     "error": 0.21884,
+     "coverage": 0.97917,
+     "review": 0.02083
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 168,
+     "errors": 52,
+     "error": 0.30952,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 747,
+     "errors": 169,
+     "error": 0.22624,
+     "coverage": 0.99335,
+     "review": 0.00665
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 222,
+     "errors": 45,
+     "error": 0.2027,
+     "coverage": 0.99107,
+     "review": 0.00893
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 112,
+     "errors": 27,
+     "error": 0.24107,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 260,
+     "errors": 61,
+     "error": 0.23462,
+     "coverage": 0.98485,
+     "review": 0.01515
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 159,
+     "errors": 42,
+     "error": 0.26415,
+     "coverage": 0.99375,
+     "review": 0.00625
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 164,
+     "errors": 42,
+     "error": 0.2561,
+     "coverage": 0.93182,
+     "review": 0.06818
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 1312,
+     "errors": 273,
+     "error": 0.20808,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 64,
+     "errors": 36,
+     "error": 0.5625,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 56,
+     "errors": 19,
+     "error": 0.33929,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 72,
+     "errors": 26,
+     "error": 0.36111,
+     "coverage": 1.0,
+     "review": 0.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 209,
+     "errors": 145,
+     "error": 0.69378,
+     "coverage": 0.99524,
+     "review": 0.00476
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 210,
+     "errors": 2,
+     "error": 0.00952,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 207,
+     "errors": 43,
+     "error": 0.20773,
+     "coverage": 0.98571,
+     "review": 0.01429
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 210,
+     "errors": 127,
+     "error": 0.60476,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 206,
+     "errors": 32,
+     "error": 0.15534,
+     "coverage": 0.98095,
+     "review": 0.01905
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 210,
+     "errors": 16,
+     "error": 0.07619,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 210,
+     "errors": 18,
+     "error": 0.08571,
+     "coverage": 1.0,
+     "review": 0.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 206,
+     "errors": 13,
+     "error": 0.06311,
+     "coverage": 0.98095,
+     "review": 0.01905
+    }
+   }
+  },
+  "probability|0.01|careful": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "probability|0.01|plain": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "probability|0.02|careful": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "probability|0.02|plain": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "probability|0.05|careful": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "probability|0.05|plain": {
+   "fields": 1680,
+   "accepted": 0,
+   "errors": 0,
+   "error": null,
+   "coverage": 0.0,
+   "review": 1.0,
+   "error_ci": [
+    0.0,
+    0.0
+   ],
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 0,
+     "errors": 0,
+     "error": null,
+     "coverage": 0.0,
+     "review": 1.0
+    }
+   }
+  },
+  "docdefer|0.01|careful": {
+   "fields": 1680,
+   "accepted": 1206,
+   "errors": 19,
+   "error": 0.01575,
+   "coverage": 0.71786,
+   "review": 0.28214,
+   "error_ci": [
+    0.00678,
+    0.02678
+   ],
+   "coverage_ci": [
+    0.68274,
+    0.74821
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 263,
+     "errors": 2,
+     "error": 0.0076,
+     "coverage": 0.78274,
+     "review": 0.21726
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 235,
+     "errors": 2,
+     "error": 0.00851,
+     "coverage": 0.6994,
+     "review": 0.3006
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 238,
+     "errors": 8,
+     "error": 0.03361,
+     "coverage": 0.70833,
+     "review": 0.29167
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 218,
+     "errors": 3,
+     "error": 0.01376,
+     "coverage": 0.64881,
+     "review": 0.35119
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 252,
+     "errors": 4,
+     "error": 0.01587,
+     "coverage": 0.75,
+     "review": 0.25
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 100,
+     "errors": 4,
+     "error": 0.04,
+     "coverage": 0.59524,
+     "review": 0.40476
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 552,
+     "errors": 5,
+     "error": 0.00906,
+     "coverage": 0.73404,
+     "review": 0.26596
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 172,
+     "errors": 2,
+     "error": 0.01163,
+     "coverage": 0.76786,
+     "review": 0.23214
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 78,
+     "errors": 3,
+     "error": 0.03846,
+     "coverage": 0.69643,
+     "review": 0.30357
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 193,
+     "errors": 1,
+     "error": 0.00518,
+     "coverage": 0.73106,
+     "review": 0.26894
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 111,
+     "errors": 4,
+     "error": 0.03604,
+     "coverage": 0.69375,
+     "review": 0.30625
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 121,
+     "errors": 10,
+     "error": 0.08264,
+     "coverage": 0.6875,
+     "review": 0.3125
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 978,
+     "errors": 4,
+     "error": 0.00409,
+     "coverage": 0.74543,
+     "review": 0.25457
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 23,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.35938,
+     "review": 0.64062
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 35,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.625,
+     "review": 0.375
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 49,
+     "errors": 5,
+     "error": 0.10204,
+     "coverage": 0.68056,
+     "review": 0.31944
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 52,
+     "errors": 3,
+     "error": 0.05769,
+     "coverage": 0.24762,
+     "review": 0.75238
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 202,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.9619,
+     "review": 0.0381
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 167,
+     "errors": 7,
+     "error": 0.04192,
+     "coverage": 0.79524,
+     "review": 0.20476
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 50,
+     "errors": 2,
+     "error": 0.04,
+     "coverage": 0.2381,
+     "review": 0.7619
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 166,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.79048,
+     "review": 0.20952
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 193,
+     "errors": 2,
+     "error": 0.01036,
+     "coverage": 0.91905,
+     "review": 0.08095
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 188,
+     "errors": 5,
+     "error": 0.0266,
+     "coverage": 0.89524,
+     "review": 0.10476
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 188,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.89524,
+     "review": 0.10476
+    }
+   }
+  },
+  "docdefer|0.01|plain": {
+   "fields": 1680,
+   "accepted": 1242,
+   "errors": 24,
+   "error": 0.01932,
+   "coverage": 0.73929,
+   "review": 0.26071,
+   "error_ci": [
+    0.01033,
+    0.03006
+   ],
+   "coverage_ci": [
+    0.70833,
+    0.76726
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 269,
+     "errors": 3,
+     "error": 0.01115,
+     "coverage": 0.8006,
+     "review": 0.1994
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 243,
+     "errors": 5,
+     "error": 0.02058,
+     "coverage": 0.72321,
+     "review": 0.27679
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 241,
+     "errors": 8,
+     "error": 0.0332,
+     "coverage": 0.71726,
+     "review": 0.28274
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 231,
+     "errors": 4,
+     "error": 0.01732,
+     "coverage": 0.6875,
+     "review": 0.3125
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 258,
+     "errors": 4,
+     "error": 0.0155,
+     "coverage": 0.76786,
+     "review": 0.23214
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 113,
+     "errors": 5,
+     "error": 0.04425,
+     "coverage": 0.67262,
+     "review": 0.32738
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 567,
+     "errors": 8,
+     "error": 0.01411,
+     "coverage": 0.75399,
+     "review": 0.24601
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 173,
+     "errors": 2,
+     "error": 0.01156,
+     "coverage": 0.77232,
+     "review": 0.22768
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 80,
+     "errors": 4,
+     "error": 0.05,
+     "coverage": 0.71429,
+     "review": 0.28571
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 197,
+     "errors": 1,
+     "error": 0.00508,
+     "coverage": 0.74621,
+     "review": 0.25379
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 112,
+     "errors": 4,
+     "error": 0.03571,
+     "coverage": 0.7,
+     "review": 0.3
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 122,
+     "errors": 11,
+     "error": 0.09016,
+     "coverage": 0.69318,
+     "review": 0.30682
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 1008,
+     "errors": 8,
+     "error": 0.00794,
+     "coverage": 0.76829,
+     "review": 0.23171
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 25,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.39062,
+     "review": 0.60938
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 36,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.64286,
+     "review": 0.35714
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 51,
+     "errors": 5,
+     "error": 0.09804,
+     "coverage": 0.70833,
+     "review": 0.29167
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 57,
+     "errors": 5,
+     "error": 0.08772,
+     "coverage": 0.27143,
+     "review": 0.72857
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 207,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.98571,
+     "review": 0.01429
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 171,
+     "errors": 8,
+     "error": 0.04678,
+     "coverage": 0.81429,
+     "review": 0.18571
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 67,
+     "errors": 2,
+     "error": 0.02985,
+     "coverage": 0.31905,
+     "review": 0.68095
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 168,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.8,
+     "review": 0.2
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 194,
+     "errors": 2,
+     "error": 0.01031,
+     "coverage": 0.92381,
+     "review": 0.07619
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 188,
+     "errors": 5,
+     "error": 0.0266,
+     "coverage": 0.89524,
+     "review": 0.10476
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 190,
+     "errors": 2,
+     "error": 0.01053,
+     "coverage": 0.90476,
+     "review": 0.09524
+    }
+   }
+  },
+  "docdefer|0.02|careful": {
+   "fields": 1680,
+   "accepted": 1242,
+   "errors": 24,
+   "error": 0.01932,
+   "coverage": 0.73929,
+   "review": 0.26071,
+   "error_ci": [
+    0.01033,
+    0.03006
+   ],
+   "coverage_ci": [
+    0.70833,
+    0.76726
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 269,
+     "errors": 3,
+     "error": 0.01115,
+     "coverage": 0.8006,
+     "review": 0.1994
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 243,
+     "errors": 5,
+     "error": 0.02058,
+     "coverage": 0.72321,
+     "review": 0.27679
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 241,
+     "errors": 8,
+     "error": 0.0332,
+     "coverage": 0.71726,
+     "review": 0.28274
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 231,
+     "errors": 4,
+     "error": 0.01732,
+     "coverage": 0.6875,
+     "review": 0.3125
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 258,
+     "errors": 4,
+     "error": 0.0155,
+     "coverage": 0.76786,
+     "review": 0.23214
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 113,
+     "errors": 5,
+     "error": 0.04425,
+     "coverage": 0.67262,
+     "review": 0.32738
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 567,
+     "errors": 8,
+     "error": 0.01411,
+     "coverage": 0.75399,
+     "review": 0.24601
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 173,
+     "errors": 2,
+     "error": 0.01156,
+     "coverage": 0.77232,
+     "review": 0.22768
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 80,
+     "errors": 4,
+     "error": 0.05,
+     "coverage": 0.71429,
+     "review": 0.28571
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 197,
+     "errors": 1,
+     "error": 0.00508,
+     "coverage": 0.74621,
+     "review": 0.25379
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 112,
+     "errors": 4,
+     "error": 0.03571,
+     "coverage": 0.7,
+     "review": 0.3
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 122,
+     "errors": 11,
+     "error": 0.09016,
+     "coverage": 0.69318,
+     "review": 0.30682
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 1008,
+     "errors": 8,
+     "error": 0.00794,
+     "coverage": 0.76829,
+     "review": 0.23171
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 25,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.39062,
+     "review": 0.60938
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 36,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.64286,
+     "review": 0.35714
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 51,
+     "errors": 5,
+     "error": 0.09804,
+     "coverage": 0.70833,
+     "review": 0.29167
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 57,
+     "errors": 5,
+     "error": 0.08772,
+     "coverage": 0.27143,
+     "review": 0.72857
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 207,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.98571,
+     "review": 0.01429
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 171,
+     "errors": 8,
+     "error": 0.04678,
+     "coverage": 0.81429,
+     "review": 0.18571
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 67,
+     "errors": 2,
+     "error": 0.02985,
+     "coverage": 0.31905,
+     "review": 0.68095
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 168,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.8,
+     "review": 0.2
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 194,
+     "errors": 2,
+     "error": 0.01031,
+     "coverage": 0.92381,
+     "review": 0.07619
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 188,
+     "errors": 5,
+     "error": 0.0266,
+     "coverage": 0.89524,
+     "review": 0.10476
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 190,
+     "errors": 2,
+     "error": 0.01053,
+     "coverage": 0.90476,
+     "review": 0.09524
+    }
+   }
+  },
+  "docdefer|0.02|plain": {
+   "fields": 1680,
+   "accepted": 1242,
+   "errors": 24,
+   "error": 0.01932,
+   "coverage": 0.73929,
+   "review": 0.26071,
+   "error_ci": [
+    0.01033,
+    0.03006
+   ],
+   "coverage_ci": [
+    0.70833,
+    0.76726
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 269,
+     "errors": 3,
+     "error": 0.01115,
+     "coverage": 0.8006,
+     "review": 0.1994
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 243,
+     "errors": 5,
+     "error": 0.02058,
+     "coverage": 0.72321,
+     "review": 0.27679
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 241,
+     "errors": 8,
+     "error": 0.0332,
+     "coverage": 0.71726,
+     "review": 0.28274
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 231,
+     "errors": 4,
+     "error": 0.01732,
+     "coverage": 0.6875,
+     "review": 0.3125
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 258,
+     "errors": 4,
+     "error": 0.0155,
+     "coverage": 0.76786,
+     "review": 0.23214
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 113,
+     "errors": 5,
+     "error": 0.04425,
+     "coverage": 0.67262,
+     "review": 0.32738
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 567,
+     "errors": 8,
+     "error": 0.01411,
+     "coverage": 0.75399,
+     "review": 0.24601
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 173,
+     "errors": 2,
+     "error": 0.01156,
+     "coverage": 0.77232,
+     "review": 0.22768
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 80,
+     "errors": 4,
+     "error": 0.05,
+     "coverage": 0.71429,
+     "review": 0.28571
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 197,
+     "errors": 1,
+     "error": 0.00508,
+     "coverage": 0.74621,
+     "review": 0.25379
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 112,
+     "errors": 4,
+     "error": 0.03571,
+     "coverage": 0.7,
+     "review": 0.3
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 122,
+     "errors": 11,
+     "error": 0.09016,
+     "coverage": 0.69318,
+     "review": 0.30682
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 1008,
+     "errors": 8,
+     "error": 0.00794,
+     "coverage": 0.76829,
+     "review": 0.23171
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 25,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.39062,
+     "review": 0.60938
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 36,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.64286,
+     "review": 0.35714
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 51,
+     "errors": 5,
+     "error": 0.09804,
+     "coverage": 0.70833,
+     "review": 0.29167
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 57,
+     "errors": 5,
+     "error": 0.08772,
+     "coverage": 0.27143,
+     "review": 0.72857
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 207,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.98571,
+     "review": 0.01429
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 171,
+     "errors": 8,
+     "error": 0.04678,
+     "coverage": 0.81429,
+     "review": 0.18571
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 67,
+     "errors": 2,
+     "error": 0.02985,
+     "coverage": 0.31905,
+     "review": 0.68095
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 168,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.8,
+     "review": 0.2
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 194,
+     "errors": 2,
+     "error": 0.01031,
+     "coverage": 0.92381,
+     "review": 0.07619
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 188,
+     "errors": 5,
+     "error": 0.0266,
+     "coverage": 0.89524,
+     "review": 0.10476
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 190,
+     "errors": 2,
+     "error": 0.01053,
+     "coverage": 0.90476,
+     "review": 0.09524
+    }
+   }
+  },
+  "docdefer|0.05|careful": {
+   "fields": 1680,
+   "accepted": 1242,
+   "errors": 24,
+   "error": 0.01932,
+   "coverage": 0.73929,
+   "review": 0.26071,
+   "error_ci": [
+    0.01033,
+    0.03006
+   ],
+   "coverage_ci": [
+    0.70833,
+    0.76726
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 269,
+     "errors": 3,
+     "error": 0.01115,
+     "coverage": 0.8006,
+     "review": 0.1994
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 243,
+     "errors": 5,
+     "error": 0.02058,
+     "coverage": 0.72321,
+     "review": 0.27679
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 241,
+     "errors": 8,
+     "error": 0.0332,
+     "coverage": 0.71726,
+     "review": 0.28274
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 231,
+     "errors": 4,
+     "error": 0.01732,
+     "coverage": 0.6875,
+     "review": 0.3125
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 258,
+     "errors": 4,
+     "error": 0.0155,
+     "coverage": 0.76786,
+     "review": 0.23214
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 113,
+     "errors": 5,
+     "error": 0.04425,
+     "coverage": 0.67262,
+     "review": 0.32738
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 567,
+     "errors": 8,
+     "error": 0.01411,
+     "coverage": 0.75399,
+     "review": 0.24601
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 173,
+     "errors": 2,
+     "error": 0.01156,
+     "coverage": 0.77232,
+     "review": 0.22768
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 80,
+     "errors": 4,
+     "error": 0.05,
+     "coverage": 0.71429,
+     "review": 0.28571
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 197,
+     "errors": 1,
+     "error": 0.00508,
+     "coverage": 0.74621,
+     "review": 0.25379
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 112,
+     "errors": 4,
+     "error": 0.03571,
+     "coverage": 0.7,
+     "review": 0.3
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 122,
+     "errors": 11,
+     "error": 0.09016,
+     "coverage": 0.69318,
+     "review": 0.30682
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 1008,
+     "errors": 8,
+     "error": 0.00794,
+     "coverage": 0.76829,
+     "review": 0.23171
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 25,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.39062,
+     "review": 0.60938
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 36,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.64286,
+     "review": 0.35714
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 51,
+     "errors": 5,
+     "error": 0.09804,
+     "coverage": 0.70833,
+     "review": 0.29167
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 57,
+     "errors": 5,
+     "error": 0.08772,
+     "coverage": 0.27143,
+     "review": 0.72857
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 207,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.98571,
+     "review": 0.01429
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 171,
+     "errors": 8,
+     "error": 0.04678,
+     "coverage": 0.81429,
+     "review": 0.18571
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 67,
+     "errors": 2,
+     "error": 0.02985,
+     "coverage": 0.31905,
+     "review": 0.68095
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 168,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.8,
+     "review": 0.2
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 194,
+     "errors": 2,
+     "error": 0.01031,
+     "coverage": 0.92381,
+     "review": 0.07619
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 188,
+     "errors": 5,
+     "error": 0.0266,
+     "coverage": 0.89524,
+     "review": 0.10476
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 190,
+     "errors": 2,
+     "error": 0.01053,
+     "coverage": 0.90476,
+     "review": 0.09524
+    }
+   }
+  },
+  "docdefer|0.05|plain": {
+   "fields": 1680,
+   "accepted": 1278,
+   "errors": 49,
+   "error": 0.03834,
+   "coverage": 0.76071,
+   "review": 0.23929,
+   "error_ci": [
+    0.02404,
+    0.05304
+   ],
+   "coverage_ci": [
+    0.72798,
+    0.78869
+   ],
+   "by_family": {
+    "landscape": {
+     "fields": 336,
+     "accepted": 275,
+     "errors": 6,
+     "error": 0.02182,
+     "coverage": 0.81845,
+     "review": 0.18155
+    },
+    "side_panel": {
+     "fields": 336,
+     "accepted": 246,
+     "errors": 7,
+     "error": 0.02846,
+     "coverage": 0.73214,
+     "review": 0.26786
+    },
+    "transport": {
+     "fields": 336,
+     "accepted": 258,
+     "errors": 19,
+     "error": 0.07364,
+     "coverage": 0.76786,
+     "review": 0.23214
+    },
+    "utility": {
+     "fields": 336,
+     "accepted": 236,
+     "errors": 8,
+     "error": 0.0339,
+     "coverage": 0.70238,
+     "review": 0.29762
+    },
+    "vat_classic": {
+     "fields": 336,
+     "accepted": 263,
+     "errors": 9,
+     "error": 0.03422,
+     "coverage": 0.78274,
+     "review": 0.21726
+    }
+   },
+   "by_quality": {
+    "blur": {
+     "fields": 168,
+     "accepted": 120,
+     "errors": 10,
+     "error": 0.08333,
+     "coverage": 0.71429,
+     "review": 0.28571
+    },
+    "clean": {
+     "fields": 752,
+     "accepted": 583,
+     "errors": 18,
+     "error": 0.03087,
+     "coverage": 0.77527,
+     "review": 0.22473
+    },
+    "contrast": {
+     "fields": 224,
+     "accepted": 178,
+     "errors": 4,
+     "error": 0.02247,
+     "coverage": 0.79464,
+     "review": 0.20536
+    },
+    "mix": {
+     "fields": 112,
+     "accepted": 82,
+     "errors": 6,
+     "error": 0.07317,
+     "coverage": 0.73214,
+     "review": 0.26786
+    },
+    "shadow": {
+     "fields": 264,
+     "accepted": 200,
+     "errors": 4,
+     "error": 0.02,
+     "coverage": 0.75758,
+     "review": 0.24242
+    },
+    "tilt": {
+     "fields": 160,
+     "accepted": 115,
+     "errors": 7,
+     "error": 0.06087,
+     "coverage": 0.71875,
+     "review": 0.28125
+    }
+   },
+   "by_kind": {
+    "missing": {
+     "fields": 176,
+     "accepted": 124,
+     "errors": 12,
+     "error": 0.09677,
+     "coverage": 0.70455,
+     "review": 0.29545
+    },
+    "normal": {
+     "fields": 1312,
+     "accepted": 1040,
+     "errors": 31,
+     "error": 0.02981,
+     "coverage": 0.79268,
+     "review": 0.20732
+    },
+    "sum": {
+     "fields": 64,
+     "accepted": 26,
+     "errors": 1,
+     "error": 0.03846,
+     "coverage": 0.40625,
+     "review": 0.59375
+    },
+    "twice": {
+     "fields": 56,
+     "accepted": 37,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.66071,
+     "review": 0.33929
+    },
+    "words": {
+     "fields": 72,
+     "accepted": 51,
+     "errors": 5,
+     "error": 0.09804,
+     "coverage": 0.70833,
+     "review": 0.29167
+    }
+   },
+   "by_field": {
+    "buyer_name": {
+     "fields": 210,
+     "accepted": 79,
+     "errors": 24,
+     "error": 0.3038,
+     "coverage": 0.37619,
+     "review": 0.62381
+    },
+    "invoice_date": {
+     "fields": 210,
+     "accepted": 208,
+     "errors": 0,
+     "error": 0.0,
+     "coverage": 0.99048,
+     "review": 0.00952
+    },
+    "invoice_no": {
+     "fields": 210,
+     "accepted": 172,
+     "errors": 9,
+     "error": 0.05233,
+     "coverage": 0.81905,
+     "review": 0.18095
+    },
+    "seller_name": {
+     "fields": 210,
+     "accepted": 78,
+     "errors": 6,
+     "error": 0.07692,
+     "coverage": 0.37143,
+     "review": 0.62857
+    },
+    "seller_tax_id": {
+     "fields": 210,
+     "accepted": 169,
+     "errors": 1,
+     "error": 0.00592,
+     "coverage": 0.80476,
+     "review": 0.19524
+    },
+    "subtotal": {
+     "fields": 210,
+     "accepted": 194,
+     "errors": 2,
+     "error": 0.01031,
+     "coverage": 0.92381,
+     "review": 0.07619
+    },
+    "total": {
+     "fields": 210,
+     "accepted": 188,
+     "errors": 5,
+     "error": 0.0266,
+     "coverage": 0.89524,
+     "review": 0.10476
+    },
+    "vat_amount": {
+     "fields": 210,
+     "accepted": 190,
+     "errors": 2,
+     "error": 0.01053,
+     "coverage": 0.90476,
+     "review": 0.09524
+    }
+   }
+  }
+ },
+ "exact_match": {
+  "model": {
+   "seller_name": 0.39524,
+   "seller_tax_id": 0.84762,
+   "invoice_no": 0.79524,
+   "invoice_date": 0.99048,
+   "buyer_name": 0.30952,
+   "subtotal": 0.92381,
+   "vat_amount": 0.9381,
+   "total": 0.91429,
+   "all": 0.76429
+  },
+  "rules": {
+   "seller_name": 0.4381,
+   "seller_tax_id": 0.80476,
+   "invoice_no": 0.7619,
+   "invoice_date": 0.7381,
+   "buyer_name": 0.63333,
+   "subtotal": 0.75238,
+   "vat_amount": 0.6381,
+   "total": 0.36667,
+   "all": 0.64167
+  }
+ },
+ "region": {
+  "final box": {
+   "fields": 1612,
+   "right": 0.94417,
+   "iou50": 0.86476
+  },
+  "model box": {
+   "fields": 1612,
+   "right": 0.75868,
+   "iou50": 0.63958
+  },
+  "rules box": {
+   "fields": 1250,
+   "right": 0.9008,
+   "iou50": 0.8904
+  },
+  "accepted, final box": {
+   "fields": 1227,
+   "right": 0.96333,
+   "iou50": 0.87123
+  }
+ },
+ "blocks": {
+  "other_party": {
+   "fields": 7,
+   "were_wrong": 1
+  },
+  "words": {
+   "fields": 6,
+   "were_wrong": 5
+  },
+  "twice": {
+   "fields": 8,
+   "were_wrong": 7
+  },
+  "sum": {
+   "fields": 48,
+   "were_wrong": 33
+  },
+  "not_found": {
+   "fields": 12,
+   "were_wrong": 0
+  },
+  "format": {
+   "fields": 60,
+   "were_wrong": 60
+  }
+ },
+ "accepted_errors": [
+  {
+   "id": "landscape-0-06",
+   "field": "invoice_no",
+   "kind": "missing",
+   "quality": "mix",
+   "want": null,
+   "text": "HD-526007"
+  },
+  {
+   "id": "landscape-1-04",
+   "field": "invoice_no",
+   "kind": "normal",
+   "quality": "clean",
+   "want": "00008700",
+   "text": "0008700"
+  },
+  {
+   "id": "landscape-2-11",
+   "field": "invoice_no",
+   "kind": "missing",
+   "quality": "clean",
+   "want": null,
+   "text": "HD-721976"
+  },
+  {
+   "id": "side_panel-0-05",
+   "field": "total",
+   "kind": "words",
+   "quality": "tilt",
+   "want": 17442600,
+   "text": "17.442.600"
+  },
+  {
+   "id": "side_panel-1-03",
+   "field": "total",
+   "kind": "words",
+   "quality": "blur",
+   "want": 17355600,
+   "text": "17.355.600"
+  },
+  {
+   "id": "side_panel-1-08",
+   "field": "buyer_name",
+   "kind": "normal",
+   "quality": "mix",
+   "want": "công ty cổ phần ốc chạy bền",
+   "text": "Công ty Cổ phần Ốc Chạy Bến"
+  },
+  {
+   "id": "side_panel-2-04",
+   "field": "buyer_name",
+   "kind": "normal",
+   "quality": "clean",
+   "want": "phạm ngọc mẫu",
+   "text": "Người mua hàng: Phạm Ngọc Mẫu"
+  },
+  {
+   "id": "side_panel-2-09",
+   "field": "vat_amount",
+   "kind": "missing",
+   "quality": "clean",
+   "want": null,
+   "text": "2,110,600"
+  },
+  {
+   "id": "transport-0-02",
+   "field": "invoice_no",
+   "kind": "missing",
+   "quality": "contrast",
+   "want": null,
+   "text": "VD470936445"
+  },
+  {
+   "id": "transport-0-03",
+   "field": "subtotal",
+   "kind": "missing",
+   "quality": "contrast",
+   "want": null,
+   "text": "18.162.900"
+  },
+  {
+   "id": "transport-1-00",
+   "field": "seller_name",
+   "kind": "normal",
+   "quality": "mix",
+   "want": "công ty cổ phần mèo đội nón",
+   "text": "Công ty Cổ phần Mèo Đội"
+  },
+  {
+   "id": "transport-1-02",
+   "field": "total",
+   "kind": "words",
+   "quality": "clean",
+   "want": 2697030,
+   "text": "2.697.030"
+  },
+  {
+   "id": "transport-1-04",
+   "field": "seller_name",
+   "kind": "normal",
+   "quality": "tilt",
+   "want": "công ty cổ phần cá chạy bền",
+   "text": "Công ty Cổ phần Cá Chạy"
+  },
+  {
+   "id": "transport-1-04",
+   "field": "invoice_no",
+   "kind": "normal",
+   "quality": "tilt",
+   "want": "0014827",
+   "text": "VD846272614"
+  },
+  {
+   "id": "transport-1-06",
+   "field": "invoice_no",
+   "kind": "missing",
+   "quality": "shadow",
+   "want": null,
+   "text": "VD548127803"
+  },
+  {
+   "id": "transport-1-12",
+   "field": "invoice_no",
+   "kind": "missing",
+   "quality": "clean",
+   "want": null,
+   "text": "VD053385078"
+  },
+  {
+   "id": "utility-2-03",
+   "field": "vat_amount",
+   "kind": "normal",
+   "quality": "blur",
+   "want": 354240,
+   "text": "354,340"
+  },
+  {
+   "id": "utility-2-03",
+   "field": "total",
+   "kind": "normal",
+   "quality": "blur",
+   "want": 4782240,
+   "text": "4,782,340"
+  },
+  {
+   "id": "utility-2-06",
+   "field": "buyer_name",
+   "kind": "missing",
+   "quality": "mix",
+   "want": null,
+   "text": "PX171410207"
+  },
+  {
+   "id": "utility-2-10",
+   "field": "buyer_name",
+   "kind": "missing",
+   "quality": "tilt",
+   "want": null,
+   "text": "PX055949536"
+  },
+  {
+   "id": "vat_classic-0-02",
+   "field": "invoice_no",
+   "kind": "missing",
+   "quality": "clean",
+   "want": null,
+   "text": "1C26TGD"
+  },
+  {
+   "id": "vat_classic-0-13",
+   "field": "buyer_name",
+   "kind": "words",
+   "quality": "blur",
+   "want": "câu lạc bộ ốc quên chìa khóa",
+   "text": "Câu lạc bộ Ốc Quên Chia Khóa"
+  },
+  {
+   "id": "vat_classic-0-13",
+   "field": "total",
+   "kind": "words",
+   "quality": "blur",
+   "want": 8573775,
+   "text": "8.573.775"
+  },
+  {
+   "id": "vat_classic-2-03",
+   "field": "subtotal",
+   "kind": "missing",
+   "quality": "clean",
+   "want": null,
+   "text": "156.367.800"
+  }
+ ],
+ "sure_but_wrong": {
+  "fields": 1079,
+  "wrong": 80
+ },
+ "curve": [
+  {
+   "method": "probability",
+   "coverage": [
+    0.4881,
+    0.5387,
+    0.5619,
+    0.5738,
+    0.5798,
+    0.5863,
+    0.5905,
+    0.5952,
+    0.5994,
+    0.6018,
+    0.606,
+    0.6077,
+    0.6101,
+    0.6143,
+    0.6167,
+    0.6185,
+    0.6202,
+    0.6226,
+    0.6238,
+    0.6262,
+    0.6274,
+    0.6286,
+    0.6304,
+    0.6315,
+    0.6327,
+    0.6345,
+    0.6363,
+    0.6375,
+    0.6387,
+    0.6399,
+    0.6417,
+    0.6429,
+    0.644,
+    0.6458,
+    0.6476,
+    0.6494,
+    0.6512,
+    0.6524,
+    0.6536,
+    0.6548,
+    0.656,
+    0.6571,
+    0.6583,
+    0.6595,
+    0.6613,
+    0.6625,
+    0.6637,
+    0.6655,
+    0.6667,
+    0.6685,
+    0.6702,
+    0.6714,
+    0.6726,
+    0.6744,
+    0.6762,
+    0.6774,
+    0.6786,
+    0.6798,
+    0.681,
+    0.6821,
+    0.6839,
+    0.6857,
+    0.6869,
+    0.6881,
+    0.6893,
+    0.6905,
+    0.6923,
+    0.694,
+    0.6952,
+    0.6964,
+    0.6976,
+    0.6988,
+    0.7,
+    0.7012,
+    0.7024,
+    0.7036,
+    0.7048,
+    0.706,
+    0.7071,
+    0.7083,
+    0.7095,
+    0.7113,
+    0.7125,
+    0.7137,
+    0.7149,
+    0.7167,
+    0.7179,
+    0.719,
+    0.7202,
+    0.7214,
+    0.7226,
+    0.7238,
+    0.725,
+    0.7262,
+    0.728,
+    0.7298,
+    0.7315,
+    0.7327,
+    0.7339,
+    0.7351,
+    0.7363,
+    0.7375,
+    0.7387,
+    0.7405,
+    0.7417,
+    0.7429,
+    0.744,
+    0.7452,
+    0.7464,
+    0.7476,
+    0.7488,
+    0.75,
+    0.7512,
+    0.7524,
+    0.7536,
+    0.7548,
+    0.756,
+    0.7571,
+    0.7583,
+    0.7595,
+    0.7607,
+    0.7619,
+    0.7631,
+    0.7643,
+    0.7655,
+    0.7667,
+    0.7679,
+    0.769,
+    0.7702,
+    0.7714,
+    0.7726,
+    0.7738,
+    0.775,
+    0.7762,
+    0.7774,
+    0.7786,
+    0.7798,
+    0.781,
+    0.7833,
+    0.7845,
+    0.7857,
+    0.7869,
+    0.7881,
+    0.7893,
+    0.7905,
+    0.7917,
+    0.7929,
+    0.794,
+    0.7952,
+    0.7964,
+    0.7976,
+    0.7988,
+    0.8,
+    0.8012,
+    0.8024,
+    0.8036,
+    0.8048,
+    0.806,
+    0.8071,
+    0.8083,
+    0.8095,
+    0.8107,
+    0.8119,
+    0.8131,
+    0.8143,
+    0.8155,
+    0.8167,
+    0.8179,
+    0.819,
+    0.8202,
+    0.8214,
+    0.8226,
+    0.8238,
+    0.825,
+    0.8262,
+    0.8274,
+    0.8286,
+    0.8298,
+    0.831,
+    0.8321,
+    0.8333,
+    0.8345,
+    0.8357,
+    0.8369,
+    0.8381,
+    0.8393,
+    0.8405,
+    0.8417,
+    0.8429,
+    0.844,
+    0.8452,
+    0.8464,
+    0.8476,
+    0.8488,
+    0.85,
+    0.8512,
+    0.8524,
+    0.8536,
+    0.8548,
+    0.856,
+    0.8571,
+    0.8583,
+    0.8595,
+    0.8607,
+    0.8619,
+    0.8631,
+    0.8643,
+    0.8655,
+    0.8667,
+    0.8679,
+    0.869,
+    0.8708,
+    0.872,
+    0.8738,
+    0.875,
+    0.8762,
+    0.878,
+    0.8792,
+    0.8804,
+    0.8815,
+    0.8827,
+    0.8839,
+    0.8851,
+    0.8863,
+    0.8875,
+    0.8887,
+    0.8899,
+    0.8911,
+    0.8923,
+    0.8935,
+    0.8946,
+    0.8958,
+    0.897,
+    0.8982,
+    0.8994,
+    0.9006,
+    0.9018,
+    0.903,
+    0.9042,
+    0.9054,
+    0.9065,
+    0.9077,
+    0.9089,
+    0.9101,
+    0.9113,
+    0.9125,
+    0.9137,
+    0.9149,
+    0.9161,
+    0.9173,
+    0.9185,
+    0.9196,
+    0.9208,
+    0.922,
+    0.9232,
+    0.9244,
+    0.9256,
+    0.9268,
+    0.928,
+    0.9292,
+    0.9304,
+    0.9315,
+    0.9333,
+    0.9345,
+    0.9357,
+    0.9369,
+    0.9381,
+    0.9393,
+    0.9405,
+    0.9417,
+    0.9429,
+    0.944,
+    0.9452,
+    0.9464,
+    0.9476,
+    0.9488,
+    0.95,
+    0.9512,
+    0.9524,
+    0.9536,
+    0.9548,
+    0.956,
+    0.9571,
+    0.9583,
+    0.9601,
+    0.9613,
+    0.9625,
+    0.9637,
+    0.9649,
+    0.9661,
+    0.9673,
+    0.9685,
+    0.9696,
+    0.9708,
+    0.972,
+    0.9732,
+    0.9744,
+    0.9756,
+    0.9768,
+    0.978,
+    0.9792,
+    0.9804,
+    0.9815,
+    0.9827,
+    0.9839,
+    0.9851,
+    0.9863,
+    0.9875,
+    0.9887,
+    0.9899,
+    0.9911,
+    0.9923
+   ],
+   "error": [
+    0.0378,
+    0.04088,
+    0.04873,
+    0.04979,
+    0.05133,
+    0.05178,
+    0.05343,
+    0.053,
+    0.05362,
+    0.05638,
+    0.05796,
+    0.05877,
+    0.05951,
+    0.06008,
+    0.06081,
+    0.06256,
+    0.06334,
+    0.06501,
+    0.06679,
+    0.06749,
+    0.06831,
+    0.06818,
+    0.06988,
+    0.06975,
+    0.06961,
+    0.07223,
+    0.07297,
+    0.07376,
+    0.07363,
+    0.07349,
+    0.07328,
+    0.07407,
+    0.07579,
+    0.07742,
+    0.07721,
+    0.07791,
+    0.0777,
+    0.07847,
+    0.07923,
+    0.07909,
+    0.07895,
+    0.07971,
+    0.08047,
+    0.08032,
+    0.08101,
+    0.08176,
+    0.08161,
+    0.08229,
+    0.08304,
+    0.0837,
+    0.08526,
+    0.08511,
+    0.08584,
+    0.08738,
+    0.08803,
+    0.08875,
+    0.08947,
+    0.09107,
+    0.09178,
+    0.0925,
+    0.09312,
+    0.09288,
+    0.09272,
+    0.09256,
+    0.0924,
+    0.09224,
+    0.09286,
+    0.09262,
+    0.09247,
+    0.09402,
+    0.09386,
+    0.09455,
+    0.09439,
+    0.09508,
+    0.09576,
+    0.09645,
+    0.09628,
+    0.09612,
+    0.09596,
+    0.0958,
+    0.09564,
+    0.0954,
+    0.09524,
+    0.09508,
+    0.09659,
+    0.09635,
+    0.09701,
+    0.09685,
+    0.09752,
+    0.09736,
+    0.09802,
+    0.09786,
+    0.0977,
+    0.09754,
+    0.0973,
+    0.09706,
+    0.09845,
+    0.09829,
+    0.09895,
+    0.1004,
+    0.10105,
+    0.10169,
+    0.10153,
+    0.10129,
+    0.10112,
+    0.10176,
+    0.1016,
+    0.10144,
+    0.10128,
+    0.10191,
+    0.10254,
+    0.10238,
+    0.10301,
+    0.10443,
+    0.10427,
+    0.10489,
+    0.1063,
+    0.10692,
+    0.10754,
+    0.10815,
+    0.10955,
+    0.11094,
+    0.11154,
+    0.11215,
+    0.11198,
+    0.11258,
+    0.1124,
+    0.113,
+    0.11437,
+    0.11497,
+    0.11479,
+    0.11538,
+    0.11598,
+    0.11656,
+    0.11715,
+    0.11774,
+    0.11756,
+    0.1189,
+    0.1193,
+    0.11988,
+    0.12045,
+    0.12179,
+    0.12311,
+    0.12443,
+    0.12425,
+    0.12481,
+    0.12538,
+    0.12669,
+    0.1265,
+    0.12706,
+    0.12836,
+    0.12891,
+    0.12946,
+    0.13001,
+    0.12982,
+    0.13111,
+    0.13166,
+    0.13294,
+    0.13348,
+    0.13402,
+    0.13456,
+    0.13583,
+    0.13563,
+    0.13616,
+    0.1367,
+    0.13723,
+    0.13703,
+    0.13755,
+    0.13735,
+    0.13788,
+    0.13913,
+    0.14038,
+    0.1409,
+    0.14141,
+    0.14193,
+    0.14173,
+    0.14296,
+    0.14347,
+    0.1447,
+    0.14592,
+    0.14643,
+    0.14693,
+    0.14744,
+    0.14794,
+    0.14844,
+    0.14894,
+    0.14873,
+    0.14993,
+    0.15042,
+    0.15092,
+    0.1507,
+    0.1519,
+    0.15239,
+    0.15288,
+    0.15406,
+    0.15455,
+    0.15503,
+    0.15621,
+    0.15669,
+    0.15716,
+    0.15833,
+    0.15881,
+    0.15928,
+    0.15975,
+    0.16022,
+    0.16069,
+    0.16116,
+    0.16162,
+    0.1614,
+    0.16187,
+    0.16301,
+    0.16473,
+    0.16451,
+    0.16621,
+    0.16667,
+    0.1678,
+    0.16814,
+    0.16926,
+    0.16971,
+    0.17016,
+    0.17127,
+    0.17172,
+    0.17283,
+    0.17394,
+    0.17438,
+    0.17482,
+    0.17458,
+    0.17502,
+    0.17612,
+    0.17655,
+    0.17631,
+    0.17608,
+    0.17717,
+    0.17826,
+    0.17869,
+    0.17978,
+    0.1802,
+    0.18062,
+    0.1817,
+    0.18277,
+    0.18319,
+    0.18295,
+    0.18337,
+    0.18443,
+    0.1855,
+    0.18656,
+    0.18762,
+    0.18803,
+    0.18908,
+    0.18884,
+    0.18989,
+    0.19094,
+    0.19198,
+    0.19238,
+    0.19278,
+    0.19382,
+    0.19421,
+    0.19461,
+    0.195,
+    0.19475,
+    0.19514,
+    0.19617,
+    0.1977,
+    0.19809,
+    0.19911,
+    0.19949,
+    0.19987,
+    0.20025,
+    0.20063,
+    0.20164,
+    0.20265,
+    0.20366,
+    0.20466,
+    0.20566,
+    0.20603,
+    0.2064,
+    0.20739,
+    0.20839,
+    0.20875,
+    0.20974,
+    0.2101,
+    0.21108,
+    0.21206,
+    0.21242,
+    0.21389,
+    0.21486,
+    0.21583,
+    0.2168,
+    0.21777,
+    0.21873,
+    0.21908,
+    0.22004,
+    0.22099,
+    0.22134,
+    0.22229,
+    0.22324,
+    0.22419,
+    0.22514,
+    0.22547,
+    0.22642,
+    0.22736,
+    0.22829,
+    0.22923,
+    0.23016,
+    0.23109,
+    0.23202,
+    0.23295,
+    0.23388,
+    0.2348,
+    0.23512,
+    0.23604,
+    0.23695
+   ]
+  },
+  {
+   "method": "docdefer",
+   "coverage": [
+    0.1274,
+    0.1298,
+    0.1345,
+    0.1387,
+    0.1417,
+    0.1631,
+    0.1655,
+    0.1673,
+    0.1696,
+    0.1714,
+    0.1732,
+    0.175,
+    0.2911,
+    0.3107,
+    0.3179,
+    0.325,
+    0.3321,
+    0.3399,
+    0.3423,
+    0.344,
+    0.3482,
+    0.35,
+    0.3548,
+    0.3571,
+    0.3929,
+    0.3946,
+    0.3964,
+    0.4006,
+    0.4024,
+    0.4042,
+    0.406,
+    0.4077,
+    0.4101,
+    0.4119,
+    0.4161,
+    0.4179,
+    0.4196,
+    0.4214,
+    0.4232,
+    0.425,
+    0.4268,
+    0.4292,
+    0.431,
+    0.4327,
+    0.4345,
+    0.4363,
+    0.475,
+    0.4774,
+    0.4792,
+    0.481,
+    0.4827,
+    0.4845,
+    0.4863,
+    0.4881,
+    0.494,
+    0.4958,
+    0.4976,
+    0.4994,
+    0.5012,
+    0.503,
+    0.528,
+    0.531,
+    0.5327,
+    0.5345,
+    0.5363,
+    0.5381,
+    0.5399,
+    0.5417,
+    0.5435,
+    0.5452,
+    0.5488,
+    0.5518,
+    0.5565,
+    0.5583,
+    0.5601,
+    0.5619,
+    0.5637,
+    0.5667,
+    0.5685,
+    0.5708,
+    0.5732,
+    0.5762,
+    0.578,
+    0.5798,
+    0.5815,
+    0.5833,
+    0.5851,
+    0.5869,
+    0.5899,
+    0.5917,
+    0.5935,
+    0.5952,
+    0.597,
+    0.5994,
+    0.6018,
+    0.6042,
+    0.6065,
+    0.6083,
+    0.6101,
+    0.6119,
+    0.6137,
+    0.6155,
+    0.6173,
+    0.6202,
+    0.622,
+    0.6238,
+    0.6256,
+    0.6274,
+    0.6292,
+    0.631,
+    0.6327,
+    0.6345,
+    0.6363,
+    0.6381,
+    0.6399,
+    0.6417,
+    0.6435,
+    0.6452,
+    0.647,
+    0.6488,
+    0.6506,
+    0.6524,
+    0.6542,
+    0.656,
+    0.6583,
+    0.6607,
+    0.6631,
+    0.6649,
+    0.6679,
+    0.6696,
+    0.672,
+    0.6738,
+    0.6756,
+    0.678,
+    0.6798,
+    0.6815,
+    0.6833,
+    0.6863,
+    0.6881,
+    0.6899,
+    0.6917,
+    0.6935,
+    0.6952,
+    0.7024,
+    0.7042,
+    0.706,
+    0.7077,
+    0.7095,
+    0.7113,
+    0.7131,
+    0.7149,
+    0.7167,
+    0.7185,
+    0.7202,
+    0.722,
+    0.7238,
+    0.7256,
+    0.7274,
+    0.7292,
+    0.731,
+    0.7327,
+    0.7345,
+    0.7363,
+    0.7381,
+    0.7399,
+    0.7417,
+    0.7435,
+    0.7452,
+    0.747,
+    0.7488,
+    0.7506,
+    0.7524,
+    0.7542,
+    0.756,
+    0.7577,
+    0.7595,
+    0.7613,
+    0.7631,
+    0.7649,
+    0.7667,
+    0.7685,
+    0.7702,
+    0.772,
+    0.7738,
+    0.7756,
+    0.7774,
+    0.7792,
+    0.781,
+    0.7827,
+    0.7845,
+    0.7863,
+    0.7881,
+    0.7899,
+    0.7917,
+    0.7935,
+    0.7952,
+    0.797,
+    0.7988,
+    0.8006,
+    0.8024,
+    0.8042,
+    0.806,
+    0.8077,
+    0.8095,
+    0.8113,
+    0.8131,
+    0.8149,
+    0.8167,
+    0.8185,
+    0.8202,
+    0.822,
+    0.8238,
+    0.8256,
+    0.8274,
+    0.8292,
+    0.831,
+    0.8327,
+    0.8345,
+    0.8363,
+    0.8381,
+    0.8399,
+    0.8417,
+    0.8435,
+    0.8452,
+    0.847,
+    0.8488,
+    0.8506,
+    0.8524,
+    0.8542,
+    0.856,
+    0.8577,
+    0.8595,
+    0.8613,
+    0.8631,
+    0.8649,
+    0.8667,
+    0.8685,
+    0.8702,
+    0.872,
+    0.8738,
+    0.8756,
+    0.8774,
+    0.8792,
+    0.881,
+    0.8827,
+    0.8845,
+    0.8863,
+    0.8881,
+    0.8899,
+    0.8917,
+    0.8935,
+    0.8952,
+    0.897,
+    0.8988,
+    0.9006,
+    0.9024,
+    0.9042,
+    0.906,
+    0.9077,
+    0.9095,
+    0.9113,
+    0.9131,
+    0.9149,
+    0.9167
+   ],
+   "error": [
+    0.00467,
+    0.00459,
+    0.00442,
+    0.00429,
+    0.0042,
+    0.00365,
+    0.0036,
+    0.00356,
+    0.00351,
+    0.00347,
+    0.00344,
+    0.0034,
+    0.00204,
+    0.00192,
+    0.00187,
+    0.00183,
+    0.00179,
+    0.00175,
+    0.00174,
+    0.00173,
+    0.00171,
+    0.0017,
+    0.00168,
+    0.00167,
+    0.00303,
+    0.00302,
+    0.003,
+    0.00297,
+    0.00296,
+    0.00295,
+    0.00293,
+    0.00292,
+    0.0029,
+    0.00289,
+    0.00286,
+    0.00285,
+    0.00284,
+    0.00282,
+    0.00281,
+    0.0028,
+    0.00279,
+    0.00277,
+    0.00276,
+    0.00275,
+    0.00274,
+    0.00273,
+    0.00251,
+    0.00499,
+    0.00497,
+    0.00495,
+    0.00493,
+    0.00491,
+    0.0049,
+    0.00488,
+    0.00482,
+    0.0048,
+    0.00478,
+    0.00477,
+    0.00475,
+    0.00473,
+    0.00451,
+    0.00448,
+    0.00447,
+    0.00445,
+    0.00555,
+    0.00553,
+    0.00551,
+    0.00549,
+    0.00548,
+    0.00655,
+    0.00651,
+    0.00647,
+    0.00642,
+    0.0064,
+    0.00638,
+    0.00636,
+    0.00634,
+    0.0063,
+    0.00628,
+    0.00626,
+    0.00623,
+    0.0062,
+    0.00618,
+    0.00616,
+    0.00614,
+    0.00612,
+    0.0061,
+    0.00609,
+    0.00605,
+    0.00604,
+    0.00702,
+    0.007,
+    0.00698,
+    0.00794,
+    0.00791,
+    0.00788,
+    0.00883,
+    0.00978,
+    0.00976,
+    0.00973,
+    0.0097,
+    0.00967,
+    0.00964,
+    0.0096,
+    0.00957,
+    0.0105,
+    0.01047,
+    0.01044,
+    0.01041,
+    0.01038,
+    0.01035,
+    0.01032,
+    0.01029,
+    0.01026,
+    0.01023,
+    0.0102,
+    0.01018,
+    0.01015,
+    0.01012,
+    0.01009,
+    0.01006,
+    0.01004,
+    0.01001,
+    0.00998,
+    0.00995,
+    0.01081,
+    0.01077,
+    0.01074,
+    0.01159,
+    0.01156,
+    0.01151,
+    0.01148,
+    0.01145,
+    0.01141,
+    0.01138,
+    0.01135,
+    0.0122,
+    0.01214,
+    0.01211,
+    0.01294,
+    0.01291,
+    0.01288,
+    0.0137,
+    0.01356,
+    0.01522,
+    0.01518,
+    0.01514,
+    0.0151,
+    0.01506,
+    0.01503,
+    0.01499,
+    0.01578,
+    0.01574,
+    0.01736,
+    0.01814,
+    0.01809,
+    0.01805,
+    0.018,
+    0.01878,
+    0.01873,
+    0.01868,
+    0.01864,
+    0.01859,
+    0.01935,
+    0.01931,
+    0.02006,
+    0.02162,
+    0.02396,
+    0.0255,
+    0.02703,
+    0.02855,
+    0.03006,
+    0.03236,
+    0.03386,
+    0.03614,
+    0.03762,
+    0.03909,
+    0.04134,
+    0.04202,
+    0.04425,
+    0.04648,
+    0.04791,
+    0.04934,
+    0.05077,
+    0.05219,
+    0.05436,
+    0.05653,
+    0.05869,
+    0.06008,
+    0.06222,
+    0.06435,
+    0.06647,
+    0.06858,
+    0.07068,
+    0.07202,
+    0.0741,
+    0.07618,
+    0.07824,
+    0.0803,
+    0.08234,
+    0.08438,
+    0.08567,
+    0.08769,
+    0.08897,
+    0.09098,
+    0.09297,
+    0.09423,
+    0.09548,
+    0.09745,
+    0.09942,
+    0.10138,
+    0.10332,
+    0.10526,
+    0.10647,
+    0.1084,
+    0.1096,
+    0.11151,
+    0.11341,
+    0.11459,
+    0.11648,
+    0.11836,
+    0.12023,
+    0.12209,
+    0.12394,
+    0.12579,
+    0.12763,
+    0.12946,
+    0.13128,
+    0.1331,
+    0.13491,
+    0.13671,
+    0.1385,
+    0.14029,
+    0.14207,
+    0.14384,
+    0.14492,
+    0.14668,
+    0.14843,
+    0.15017,
+    0.15191,
+    0.15364,
+    0.15468,
+    0.1564,
+    0.15743,
+    0.15914,
+    0.16083,
+    0.16253,
+    0.16421,
+    0.16455,
+    0.16622,
+    0.16789,
+    0.16955,
+    0.1712,
+    0.17285,
+    0.17449,
+    0.17612,
+    0.17775,
+    0.17937,
+    0.18098,
+    0.18259,
+    0.18419,
+    0.18579,
+    0.18738,
+    0.18896
+   ]
+  }
+ ]
+}

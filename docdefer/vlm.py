@@ -140,6 +140,7 @@ class Server:
         env["LD_LIBRARY_PATH"] = ":".join([*libs, env.get("LD_LIBRARY_PATH", "")])
         cmd = [str(self.binary), "-m", str(self.model), "--mmproj", str(self.mmproj)]
         cmd += ["-ngl", "99", "-c", "6144", "-np", "1", "--image-min-tokens", "1024"]
+        cmd += ["--cache-ram", "0"]  # pages share no prompt; the default cache takes 8 GB of RAM
         cmd += ["--host", "127.0.0.1", "--port", str(self.port)]
         out = open(self.log, "ab") if self.log else subprocess.DEVNULL
         self.proc = subprocess.Popen(cmd, env=env, stdout=out, stderr=subprocess.STDOUT)

@@ -108,4 +108,8 @@ layouts and the rules. The numbers are expected to be better than on real invoic
 
 ## Changes after the first run
 
-None yet.
+1. **Answer format, development only.** After four development pages the answer was changed from JSON with a schema to one
+   line of JSON with a grammar. It needs fewer tokens per page. The four answers were thrown away.
+2. **Server memory, development only.** llama-server kept up to 8 GB of old prompts in RAM. The cache is now off
+   (`--cache-ram 0`). The 27 development pages read before that were thrown away and read again, so no timing mixes the
+   two settings.

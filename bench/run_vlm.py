@@ -26,6 +26,11 @@ def vram():
     return int(subprocess.run(q, capture_output=True, text=True).stdout.split()[0])
 
 
+def rss(pid):
+    with open(f"/proc/{pid}/status") as f:
+        return next(int(x.split()[1]) // 1024 for x in f if x.startswith("VmRSS"))
+
+
 def pages(part):
     if part == "cord":
         ids = [r["id"] for r in rows(ROOT / "data" / "cord.jsonl")]
@@ -58,7 +63,7 @@ if __name__ == "__main__":
                 while todo and time.time() - start < a.minutes * 60:
                     pid, path = todo.pop(0)
                     r = {"id": pid, **ask(Image.open(path), s.url)}
-                    r |= {"vram_before": before, "vram_now": vram()}
+                    r |= {"vram_before": before, "vram_now": vram(), "server_rss_mb": rss(s.proc.pid)}
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
                     f.flush()
                     n += 1

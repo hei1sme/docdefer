@@ -157,4 +157,4 @@ To repeat everything from the pages on, see [bench/README.md](bench/README.md).
   angle is an invoice tool with a measured error among accepted fields on layout families that were kept apart. We did
   not compare docdefer with these projects.
 
-Built by Le Nguyen Gia Hung with help from Claude Code. MIT licence.
+Built by [Le Nguyen Gia Hung](https://heiisme.me) with help from Claude Code. MIT licence.

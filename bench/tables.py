@@ -293,7 +293,7 @@ def figure(t):
         ax.annotate(
             "threshold in use",
             (100 * m["coverage"], 100 * m["error"]),
-            xytext=(12, -4),
+            xytext=(10, -13),
             textcoords="offset points",
         )
     ax.axhline(2, color="#566469", lw=1, ls="--")

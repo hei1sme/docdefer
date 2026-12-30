@@ -109,8 +109,13 @@ To repeat everything from the pages on, see [bench/README.md](bench/README.md).
   (MIT), [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache-2.0) through
   [tesserocr](https://github.com/sirfz/tesserocr) (MIT).
 - [CORD-v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (CC BY 4.0) by NAVER Clova, used as a public reference point.
-- Other Vietnamese work worth a look: [MC-OCR](https://github.com/manhph2211/MC-OCR),
-  [vietnamese-ocr](https://github.com/bmd1905/vietnamese-ocr) and [einvoice-lens](https://github.com/thuyetbao/einvoice-lens). In
-  a short search we did not find a Vietnamese tool that measures the error of the fields it accepts.
+- Other open Vietnamese work. The closest we found is [ViDocLens](https://github.com/minhnguyen1210/ViDocLens): small models for
+  receipts, checked with OCR, that can abstain or ask a larger model.
+  [VN-InvoiceParser](https://github.com/lequoccuong141/VN-InvoiceParser) marks invoice fields to check when the sum or a format is
+  wrong, and [ai-expense-automation-vn-sme](https://github.com/Lehuyhoang1710/ai-expense-automation-vn-sme) sends receipts whose
+  sums fail to a larger model. See also [MC-OCR](https://github.com/manhph2211/MC-OCR),
+  [vietnamese-ocr](https://github.com/bmd1905/vietnamese-ocr) and [einvoice-lens](https://github.com/thuyetbao/einvoice-lens). Our
+  angle is an invoice tool with a measured error among accepted fields on layout families that were kept apart. We did
+  not compare docdefer with these projects.
 
 Built by Le Nguyen Gia Hung with help from Claude Code. MIT licence.

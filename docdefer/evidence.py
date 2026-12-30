@@ -82,6 +82,12 @@ def _near(a, b):
     return ((ax - bx) ** 2 + (ay - by) ** 2) ** 0.5
 
 
+def _gap(a, b):
+    """Empty space between two boxes. Rows count much more than columns."""
+    dx, dy = max(a[0] - b[2], b[0] - a[2], 0), max(a[1] - b[3], b[1] - a[3], 0)
+    return ((0.05 * dx) ** 2 + dy * dy) ** 0.5
+
+
 def find(words, field, text, near_box):
     """The run of OCR words most like `text`: (similarity 0 to 1, box, lowest OCR confidence).
 
@@ -169,4 +175,7 @@ def collect(model: dict, words) -> dict:
             "words": int(f == "total" and spelled == tot),
             "blocks": blocks,
         }
+    tax, seller, buyer = (out[f]["box"] for f in ("seller_tax_id", "seller_name", "buyer_name"))
+    if tax and seller and buyer and _gap(tax, buyer) < _gap(tax, seller):
+        out["seller_tax_id"]["blocks"].append("other_party")
     return out

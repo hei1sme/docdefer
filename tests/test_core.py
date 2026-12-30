@@ -106,6 +106,18 @@ def test_contradictions_are_blocked():
     assert ev["buyer_name"]["blocks"] == ["not_found"] and "format" in ev["seller_tax_id"]["blocks"]
 
 
+def test_tax_code_of_the_buyer_is_noticed():
+    rows = [
+        "Người bán: Công ty TNHH Mèo Ngủ Trưa",
+        "Số hóa đơn: 0001234",
+        "Khách hàng: Trần Thị Ví Dụ",
+        "MST: 0312345678",
+    ]
+    ws = [w for i, r in enumerate(rows) for w in line(r, 40 + 60 * i, i)]
+    ev = evidence.collect(model_of(), ws)
+    assert ev["seller_tax_id"]["blocks"] == ["other_party"]
+
+
 def test_blocked_fields_are_never_accepted():
     ev = evidence.collect(model_of(total="1.200.000", buyer_name=None), words_of(total="1.200.000"))
     pol = {"weights": [100.0] + [0.0] * len(policy.NAMES_X), "threshold": 1e-9}

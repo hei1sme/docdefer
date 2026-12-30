@@ -107,6 +107,7 @@ def blocks(t):
         "sum": "amounts do not add up",
         "words": "amount in words differs",
         "twice": "two invoice numbers",
+        "other_party": "tax code closer to the buyer",
     }
     return table(
         ["Hard reason", "Fields sent to a person", "Really wrong or contradictory"],

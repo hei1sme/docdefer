@@ -2,6 +2,10 @@
 
 # docdefer
 
+[![Tests](https://github.com/hei1sme/docdefer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hei1sme/docdefer/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-214CE8)
+[![Code license: MIT](https://img.shields.io/badge/code-MIT-214CE8)](LICENSE)
+
 **A model reads your invoice. Which of its answers can you trust without looking?**
 
 docdefer reads Vietnamese invoices on your own computer. It links each of eight values to its place on the page, accepts the

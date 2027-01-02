@@ -56,6 +56,26 @@ def regions(R, key):
     return {"fields": len(got), "right": rate(ok, len(got)), "iou50": rate(sum(g[0] >= 0.5 for g in got), len(got))}
 
 
+def plain_all_cutoffs(calib, test, weights):
+    """Use the loosest positive calibration cutoff with at most 2% error."""
+    s = np.array(scores(calib, "docdefer", weights))
+    wrong_calib = np.array(wrong(calib, "docdefer"))
+    order = np.argsort(-s)
+    order = order[s[order] > 0]
+    ranked = s[order]
+    counts = np.arange(1, len(order) + 1)
+    errors = np.cumsum(wrong_calib[order])
+    cutoffs = np.diff(ranked, append=0.0) != 0
+    passing = ranked[cutoffs & (errors / counts <= 0.02)]
+
+    test_scores = np.array(scores(test, "docdefer", weights))
+    acc = test_scores >= passing[-1] if passing.size else np.zeros(len(test), bool)
+    bad = np.array(wrong(test, "docdefer"))
+    out = summary(test, acc, bad)
+    out["error_ci"], out["coverage_ci"] = interval(acc, bad, [r["template"] for r in test])
+    return out
+
+
 def evaluate(R, cal):
     w, out = cal["weights"], {"methods": {}}
     for m in ("rules", "probability", "docdefer"):
@@ -124,6 +144,9 @@ if __name__ == "__main__":
     R = rows(RES / "fields" / a.model / f"{a.part}.jsonl")
     cal = json.loads((RES / f"calibration-{a.model}.json").read_text("utf-8"))
     out = {"model": a.model, "part": a.part, "pages": len({r["id"] for r in R}), **evaluate(R, cal)}
+    if a.part == "test":
+        calib = rows(RES / "fields" / a.model / "calib.jsonl")
+        out["methods"]["docdefer|0.02|plain_all"] = plain_all_cutoffs(calib, R, cal["weights"])
     path = RES / f"{a.part}-{a.model}.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
     for k, v in out["methods"].items():

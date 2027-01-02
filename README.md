@@ -21,7 +21,8 @@ ones that other evidence supports, and passes the rest to a person with the reas
 | Vision model, accept everything found | 99.3% | 23.7% | 20.8 to 27.1 | 396 of 1668 |
 | Vision model, threshold on its own probability | 0% | – | – | accepts nothing |
 | **docdefer** | 73.9% | 1.9% | 1.0 to 3.0 | 24 of 1242 |
-| docdefer, plain threshold | 73.9% | 1.9% | 1.0 to 3.0 | 24 of 1242 |
+| docdefer, plain threshold (2.5% coverage steps) | 73.9% | 1.9% | 1.0 to 3.0 | 24 of 1242 |
+| docdefer, plain threshold (all calibration cutoffs) | 74.6% | 2.6% | 1.4 to 3.8 | 32 of 1254 |
 <!-- /methods -->
 
 The dashes mean that no threshold passed the 2% rule on the calibration pages, so the method accepts nothing. Why the
@@ -115,7 +116,7 @@ invoices that come from the same source as the calibration pages. Yours do not.
 And on real photos:
 
 <!-- cordtext -->
-On 100 real photos of Indonesian receipts, with nothing changed, docdefer accepted 22.8% of the amounts and 13.6% of those were wrong (9 of 66). In all of these errors the receipt has no such field and the tool returned another amount, usually the total as the amount before tax; no accepted value was wrong when the field exists. The model also returned nothing for 115 of 192 labelled amounts. **The threshold does not travel to another country and a real camera.**
+The set has 100 real photos of Indonesian receipts. After leaving out 11 labels, we scored 289 amount slots on 99 photos. With nothing changed, docdefer accepted 22.8% of the scored slots and 13.6% of those were wrong (9 of 66). In all of these errors the receipt has no such field and the tool returned another amount, usually the total as the amount before tax; no accepted value was wrong when the field exists. The model also returned nothing for 115 of 192 labelled amounts. **The threshold does not travel to another country and a real camera.**
 <!-- /cordtext -->
 
 ## Limits

@@ -4322,6 +4322,22 @@
      "review": 0.09524
     }
    }
+  },
+  "docdefer|0.02|plain_all": {
+   "fields": 1680,
+   "accepted": 1254,
+   "errors": 32,
+   "error": 0.02552,
+   "coverage": 0.74643,
+   "review": 0.25357,
+   "error_ci": [
+    0.01449,
+    0.03797
+   ],
+   "coverage_ci": [
+    0.71548,
+    0.77381
+   ]
   }
  },
  "exact_match": {

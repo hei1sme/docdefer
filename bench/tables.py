@@ -21,7 +21,7 @@ NAMES = {
     "model|all": "Vision model, accept everything found",
     "probability|0.02|careful": "Vision model, threshold on its own probability",
     "docdefer|0.02|careful": "**docdefer**",
-    "docdefer|0.02|plain": "docdefer, plain threshold",
+    "docdefer|0.02|plain": "docdefer, plain threshold (2.5% coverage steps)",
 }
 
 
@@ -44,7 +44,10 @@ def table(head, body):
 
 def methods(t):
     body = []
-    for k, name in NAMES.items():
+    names = NAMES
+    if t["part"] == "test":
+        names = {**NAMES, "docdefer|0.02|plain_all": "docdefer, plain threshold (all calibration cutoffs)"}
+    for k, name in names.items():
         m = t["methods"][k]
         if m["accepted"]:
             row = [name, pct(m["coverage"]), pct(m["error"]), ci(m["error_ci"]), f"{m['errors']} of {m['accepted']}"]
@@ -234,12 +237,17 @@ def facts(t, model):
         ]
     )
     C = rows(RES / "fields" / model / "cord.jsonl")
+    photos = len(rows(ROOT / "data" / "cord.jsonl"))
+    scored = len({r["id"] for r in C})
+    skipped = photos * len(MONEY) - len(C)
     c = load(f"cord-{model}.json")["methods"]["docdefer|0.02|careful"]
     taken = load(f"cord-{model}.json")["accepted_errors"]
     absent = sum(e["want"] is None for e in taken)
     lost = [r for r in C if r["want"] is not None]
     out["cordtext"] = (
-        f"On 100 real photos of Indonesian receipts, with nothing changed, docdefer accepted {pct(c['coverage'])} of the amounts "
+        f"The set has {photos} real photos of Indonesian receipts. "
+        f"After leaving out {skipped} labels, we scored {len(C)} amount slots on {scored} photos. "
+        f"With nothing changed, docdefer accepted {pct(c['coverage'])} of the scored slots "
         f"and {pct(c['error'])} of those were wrong ({c['errors']} of {c['accepted']}). In {'all' if absent == c['errors'] else absent} of these errors the "
         "receipt has no such field and the tool returned another amount, usually the total as the amount before tax; "
         f"{'no accepted value was wrong when the field exists' if absent == c['errors'] else 'the rest were misread'}. The model "

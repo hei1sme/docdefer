@@ -126,3 +126,9 @@ layouts and the rules. The numbers are expected to be better than on real invoic
 5. **A side check, made after the test part was read.** Rounded probabilities create ties at 100%, which is unfair to the
    baseline that uses only the probability. `bench/precise.py` measures this on development pages. No weight, threshold
    or main table changed. The test part was evaluated once.
+6. **2 January 2027, correction after publication.**
+   - The published plain threshold used 2.5% coverage steps. At the 2% target it accepted 73.9% of test fields with
+     1.9% error (24 of 1242). Searching all calibration cutoffs gave 74.6% coverage and 2.6% error (32 of 1254).
+   - OCR text for the test pages was produced and committed in `418b574`, before calibration. Git shows no test
+     scores before the final freeze in `b41d9f3`. The first test scores are in `94fa736`.
+   - The CORD set had 100 photos. We scored 289 amount slots on 99 photos and left out 11 labels.
